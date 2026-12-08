@@ -15,3 +15,7 @@ Updated: 2026-11-28 | Branch: `main` | Commit: `c3f9105` (2026-09-15)
 
 ## Gotchas / Do Not Touch Without Approval
 - Never deploy over FTP or touch Hostinger DNS/Titan settings without explicit approval.
+
+## Standardization closeout — 2026-12-08
+
+On `main` from `4c8b8f7`: committed the design/output contract and agent-document links. Verified the seven standard files exist, AGENTS.md links DESIGN.md, and the documentation diff passes whitespace checks. Application code and existing unrelated edits are outside this commit.

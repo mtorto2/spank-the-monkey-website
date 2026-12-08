@@ -7,6 +7,7 @@ Single source of truth for all coding agents (Codex, Claude Code, Antigravity/Ge
 - Durable project memory & positioning: `CONTEXT.md` (and `README.md`)
 - Current session handoff & last verified state: `HANDOFF.md`
 - Active backlog & next steps: `TODO.md`
+- Design contract: `DESIGN.md`
 
 ## Local Commands (Single Source of Truth)
 - Check `Makefile` and `tests/` for build/verification targets
