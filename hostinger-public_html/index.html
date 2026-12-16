@@ -37,18 +37,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 #room{display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
 #room iframe{border:0;background:#090909;width:100%;flex:1;min-height:0}
 #drawer{background:#090909}
-#drawer[data-booking-theme="house-lights-down"]{background:#050507}
-#drawer[data-booking-theme="house-lights-down"] #panelBar{border-bottom:2px solid #37e05a;color:#fff3dc}
-#drawer[data-booking-theme="monkey-see"]{background:#06070a}
-#drawer[data-booking-theme="monkey-see"] #panelBar{border-bottom:3px solid #de0027;color:#fbfae2}
-#drawer[data-booking-theme="tear-here"]{background:#0b0a09}
-#drawer[data-booking-theme="tear-here"] #panelBar{border-bottom:2px dashed #e9e2d0;color:#e9e2d0}
-#drawer[data-booking-theme="liner-notes"]{background:#0d1116}
-#drawer[data-booking-theme="liner-notes"] #panelBar{border-bottom:2px solid #dc5f35;color:#dde3e6}
-#drawer[data-booking-theme="barricade"]{background:#0a0c0b}
-#drawer[data-booking-theme="barricade"] #panelBar{border-bottom:3px solid #ffd400;color:#fff}
-#drawer[data-booking-theme="big-screen"]{background:#030306}
-#drawer[data-booking-theme="big-screen"] #panelBar{border-bottom:2px solid #35c3f3;color:#fff}
+#app[data-theme] #drawer{background:var(--stm-bg)}
+#app[data-theme] .topbar{border-bottom:2px solid var(--bar-color,var(--stm-orange));color:var(--stm-text)}
+#app[data-theme] .topbar .book{background:var(--stm-orange);color:var(--stm-btn-ink);border-radius:var(--stm-btn-radius)}
+#app[data-theme] .topbar .book:hover{filter:brightness(1.12)}
+#app[data-theme] #roomTitle{font:normal 21px/1 var(--stm-font-display)}
+#app[data-theme="big-screen"]{--bar-color:#35c3f3}
+#app[data-theme="tear-here"]{--bar-color:#e9e2d0}
+#app[data-theme="tear-here"] .topbar{border-bottom-style:dashed}
+#app[data-theme="liner-notes"]{--bar-color:#dc5f35}
+#menuRoom:empty{display:none}
 #panels{margin:0 auto;max-width:680px}
 @media(min-width:640px){#drawer[data-booking-theme] #panels{padding:18px 14px 28px}}
 .stm-library:has(.stm-page:not([hidden])){display:block}
@@ -578,6 +576,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </header>
   <div id="panels">
     <nav id="menu" aria-label="Explore the band" hidden>
+      <p class="stm-kicker" id="menuRoom"></p>
       <button data-panel="video">Video</button>
       <button data-panel="photos">Photos</button>
       <button data-panel="music">Music</button>
@@ -726,6 +725,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     /* =====================================================================
        1. HOUSE LIGHTS DOWN — Illuminated backstage lighting console
        ===================================================================== */
+    #app[data-theme="house-lights-down"],
     .stm-booking[data-theme="house-lights-down"] {
       --stm-bg: #050507;
       --stm-card: #101116;
@@ -874,6 +874,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     /* =====================================================================
        2. MONKEY SEE — Flag badge red, white & blue
        ===================================================================== */
+    #app[data-theme="monkey-see"],
     .stm-booking[data-theme="monkey-see"] {
       --stm-bg: #050608;
       --stm-card: #0c0e13;
@@ -1011,6 +1012,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     /* =====================================================================
        3. TEAR HERE — Xeroxed gig poster
        ===================================================================== */
+    #app[data-theme="tear-here"],
     .stm-booking[data-theme="tear-here"] {
       --stm-bg: #0b0a09;
       --stm-card: #13110e;
@@ -1173,6 +1175,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     /* =====================================================================
        4. LINER NOTES — 90s CD booklet reply card
        ===================================================================== */
+    #app[data-theme="liner-notes"],
     .stm-booking[data-theme="liner-notes"] {
       --stm-bg: #10141a;
       --stm-card: #151b23;
@@ -1288,6 +1291,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     /* =====================================================================
        5. BARRICADE — Backstage credentials / all-access laminate pass
        ===================================================================== */
+    #app[data-theme="barricade"],
     .stm-booking[data-theme="barricade"] {
       --stm-bg: #0a0c0b;
       --stm-card: #131716;
@@ -1452,6 +1456,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     /* =====================================================================
        6. BIG SCREEN — LED concert display
        ===================================================================== */
+    #app[data-theme="big-screen"],
     .stm-booking[data-theme="big-screen"] {
       --stm-bg: #030306;
       --stm-card: #090811;
@@ -2434,6 +2439,122 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .stm-library .stm-cta{min-height:48px}
 
+
+/* The room palettes and typefaces are shared with Booking. Leave direct links neutral. */
+#app[data-theme] :is(.stm-library,#menu){
+  --sl-text:var(--stm-text);--sl-muted:var(--stm-muted);--sl-gold:var(--stm-gold);
+  --sl-card:var(--stm-card);--sl-orange:var(--stm-orange);
+  color:var(--stm-text);background:var(--panel-skin,var(--stm-bg));
+  padding:clamp(16px,5vw,32px);font-family:var(--stm-font-body,system-ui,sans-serif)
+}
+#app[data-theme] .stm-kicker{
+  display:flex;align-items:center;gap:10px;margin:0 0 14px;min-height:24px;
+  color:var(--stm-gold);font:700 12px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em
+}
+#app[data-theme] .stm-library h2{
+  font:400 var(--headline,clamp(38px,10.8vw,64px))/1 var(--stm-font-display);
+  margin:0 0 20px;overflow-wrap:anywhere;text-transform:var(--title-case,uppercase)
+}
+#app[data-theme] :is(.stm-show,.stm-album,.stm-video-card,.stm-photo,:where(#menu) button){
+  border:1px solid var(--stm-line);border-radius:var(--stm-radius);background:var(--stm-card)
+}
+#app[data-theme] .stm-date{background:var(--stm-surface);border-radius:var(--stm-radius)}
+#app[data-theme] :is(.stm-album img,.stm-cta,.stm-video-card .stm-poster span){border-radius:var(--stm-btn-radius)}
+#app[data-theme] :is(.stm-show-copy small,.stm-links a),#app[data-theme] #menu button::after{color:var(--stm-gold)}
+#app[data-theme] .stm-links span{color:var(--stm-muted)}
+#app[data-theme] :is(.stm-cta,.stm-video-card .stm-poster span){
+  background:var(--stm-orange);color:var(--stm-btn-ink);border-color:var(--stm-orange)
+}
+#app[data-theme] .stm-video-card .stm-poster span{min-height:44px}
+#app[data-theme] .stm-cta{gap:10px}
+#app[data-theme] #menu button{margin:8px 0;padding:12px 16px;color:var(--stm-text);font:400 26px/1.2 var(--stm-font-display)}
+#app[data-theme] #menu [data-panel="booking"]{background:var(--stm-orange);color:var(--stm-btn-ink);border-color:var(--stm-orange)}
+#app[data-theme] #menu [data-panel="booking"]::after{color:inherit}
+#app[data-theme] :is(.stm-library,#menu) :focus-visible{outline-color:var(--stm-gold)}
+@media(hover:hover){#app[data-theme] :is(.stm-cta,.stm-poster,:where(#menu) button):hover{filter:brightness(1.15)}}
+
+/* House Lights Down: gel lamps and the green console key. */
+#app[data-theme="house-lights-down"]{
+  --panel-skin:radial-gradient(ellipse 65% 250px at 10% 0,#3d67ff38,transparent),
+    radial-gradient(ellipse 70% 240px at 90% 0,#ff2fa830,transparent),linear-gradient(#14151c,#050507 500px)
+}
+#app[data-theme="house-lights-down"] .stm-kicker{background:#08090d;border-top:2px solid #3d67ff;padding:10px;color:#fff3dc}
+#app[data-theme="house-lights-down"] .stm-kicker::before{
+  content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-right:39px;background:#527bff;
+  box-shadow:13px 0 #ff2fa8,26px 0 #ff9a2e,39px 0 #fff3dc
+}
+#app[data-theme="house-lights-down"] :is(.stm-cta,.stm-video-card .stm-poster span){box-shadow:0 0 18px #37e05a45;font:700 16px/1.2 ui-monospace,monospace}
+#app[data-theme="house-lights-down"] :is(.stm-show,.stm-album){border-left:4px solid #3d67ff}
+#app[data-theme="house-lights-down"] :is(.stm-show,.stm-album):nth-child(3n+2){border-left-color:#ff2fa8}
+#app[data-theme="house-lights-down"] :is(.stm-show,.stm-album):nth-child(3n){border-left-color:#ff9a2e}
+
+/* Monkey See: flag stripes, cream stars and a badge outline. */
+#app[data-theme="monkey-see"]{--headline:clamp(24px,6.6vw,44px)}
+#app[data-theme="monkey-see"] .stm-kicker{
+  background:linear-gradient(90deg,#de0027 12px,#fbfae2 12px 17px,#116587 17px);
+  color:#fbfae2;border:2px solid currentColor;padding:8px 10px 8px 27px;font-family:system-ui,sans-serif;letter-spacing:.06em
+}
+#app[data-theme="monkey-see"] .stm-kicker::after{content:"★ ★ ★";margin-left:auto;white-space:nowrap}
+#app[data-theme="monkey-see"] :is(.stm-photo,.stm-video-card){border:2px solid #fbfae2;box-shadow:0 3px #157599}
+#app[data-theme="monkey-see"] :is(.stm-cta,.stm-video-card .stm-poster span){border:2px solid #fbfae2}
+#app[data-theme="monkey-see"] #menu button{font-size:20px}
+
+/* Tear Here: the paper bill, staples and perforations. */
+#app[data-theme="tear-here"]{
+  --headline:clamp(38px,11vw,66px);
+  --panel-skin:radial-gradient(#e9e2d012 1px,transparent 1.3px) 0 0/6px 6px,#100f0d
+}
+#app[data-theme="tear-here"] .stm-kicker{color:#b7ff2a;justify-content:space-between;text-align:center}
+#app[data-theme="tear-here"] .stm-kicker::before,#app[data-theme="tear-here"] .stm-kicker::after{
+  content:"";width:22px;height:4px;background:linear-gradient(90deg,#676259,#eeeade,#766e65);transform:rotate(-5deg)
+}
+#app[data-theme="tear-here"] .stm-library h2{
+  color:#100f0d;background:#e9e2d0;padding:13px 10px 11px;border-bottom:3px dashed currentColor;
+  clip-path:polygon(0 4%,8% 1%,15% 5%,29% 0,44% 4%,63% 1%,75% 5%,86% 1%,100% 4%,100% 100%,0 100%)
+}
+#app[data-theme="tear-here"] :is(.stm-album,.stm-show,:where(#menu) button){border:0;border-bottom:2px dashed var(--stm-line)}
+#app[data-theme="tear-here"] :is(.stm-date,.stm-video-caption){font-family:ui-monospace,monospace}
+#app[data-theme="tear-here"] .stm-cta{font:400 21px/1.2 var(--stm-font-display);text-transform:uppercase}
+
+/* Liner Notes: jewel-case hinge and booklet typography. */
+#app[data-theme="liner-notes"]{
+  --title-case:none;--headline:clamp(32px,8.7vw,52px);
+  --panel-skin:repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 4px) 0 0/12px 100% no-repeat,linear-gradient(#19202a,#0d1116)
+}
+#app[data-theme="liner-notes"] :is(.stm-library,#menu){border-left:9px solid #dc5f35;padding-left:clamp(23px,6vw,34px)}
+#app[data-theme="liner-notes"] .stm-kicker{border-bottom:1px solid var(--stm-line);padding-bottom:10px;font:500 15px/1.3 system-ui,sans-serif;text-transform:none;letter-spacing:.02em}
+#app[data-theme="liner-notes"] :is(.stm-show,.stm-album,:where(#menu) button){background:transparent;border:0;border-bottom:1px solid var(--stm-line);padding-inline:0}
+#app[data-theme="liner-notes"] .stm-album-copy strong{font:400 22px/1.12 var(--stm-font-display)}
+
+/* Barricade: pass slot, safety rail and punched date blocks. */
+#app[data-theme="barricade"]{--headline:clamp(40px,12vw,68px);--panel-skin:#121615}
+#app[data-theme="barricade"] .stm-kicker{
+  padding:14px 12px 6px;background:repeating-linear-gradient(-45deg,#090909 0 8px,#ffd400 8px 16px) 0 0/100% 7px no-repeat,#ffd400;
+  color:#090909;font:400 19px/1.1 var(--stm-font-display);letter-spacing:.02em
+}
+#app[data-theme="barricade"] :is(.stm-page,#menu)::before{
+  content:"";display:block;width:60px;height:9px;margin:0 auto 12px;background:#060707;border:1px solid #596360;border-radius:50px
+}
+#app[data-theme="barricade"] .stm-date,#app[data-theme="barricade"] .stm-date b{background:#ffd400;color:#090909}
+#app[data-theme="barricade"] .stm-cta{font:400 24px/1.12 var(--stm-font-display);text-transform:uppercase}
+
+/* Big Screen: Live is channel 02, Dates is 03. Keep artwork and player pixels untouched. */
+#app[data-theme="big-screen"]{
+  --headline:clamp(40px,11vw,68px);
+  --panel-skin:radial-gradient(circle,#7362a92e 1px,transparent 1.5px) 0 0/7px 7px,#08070f
+}
+#app[data-theme="big-screen"] .stm-kicker{
+  color:#35c3f3;background:radial-gradient(circle,#ff12d042 1px,transparent 1.5px) 0 0/6px 6px,#05040a;
+  border:1px solid currentColor;padding:8px 10px;font:400 18px/1 var(--stm-font-display);letter-spacing:.04em
+}
+#app[data-theme="big-screen"] .stm-kicker::after{content:"CH 02";color:#ff6ce1;margin-left:auto;white-space:nowrap}
+#app[data-theme="big-screen"] [data-library="shows"] .stm-kicker::after{content:"CH 03"}
+#app[data-theme="big-screen"] #menuRoom::after{content:"••••"}
+#app[data-theme="big-screen"] :is(.stm-video-card,.stm-photo,:where(#menu) button){border-color:#35c3f3}
+#app[data-theme="big-screen"] :is(.stm-show,.stm-album){border:0;border-bottom:2px dotted #7362a9}
+#app[data-theme="big-screen"] .stm-date b{font:400 28px/1 var(--stm-font-display);color:#ff6ce1}
+#app[data-theme="big-screen"] .stm-video-card .stm-poster span{background:#000;color:white;border:2px solid #35c3f3}
+#app[data-theme="big-screen"] .stm-cta{font:400 23px/1 var(--stm-font-display)}
 </style>
 <script>
 (() => {
@@ -2602,6 +2723,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     STM.room = slug;
     STM.panel = panel;
     if (entry && typeof STM.noteExperience === 'function') STM.noteExperience(slug);
+    // Room navigation and every shared panel inherit the same design tokens.
+    if (entry) get('app').dataset.theme = slug;
+    else delete get('app').dataset.theme;
+    get('menuRoom').textContent = entry ? entry.title : '';
     const bookingTheme = entry ? slug : 'neutral';
     const bookingRoot = get('booking')?.querySelector('.stm-booking');
     if (bookingRoot) bookingRoot.dataset.theme = bookingTheme;
