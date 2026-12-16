@@ -21,6 +21,13 @@ html,body{height:100%;margin:0;overflow:hidden;background:#000;color:#fff;font:1
 [hidden]{display:none!important}
 button,a{touch-action:manipulation}
 button{font:inherit;color:inherit;cursor:pointer}
+.stm-poster{position:relative;display:block;width:100%;padding:0;border:0;background:none}
+.stm-poster:focus-visible{outline:3px solid #ffcc56;outline-offset:2px}
+.stm-poster span{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;border-radius:50px;background:#ffcc56;color:#160c04;padding:9px 15px;white-space:nowrap;font:800 15px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px #0006}
+.stm-poster span::before{content:"";border:6px solid transparent;border-left:10px solid currentColor;border-right:none}
+.stm-poster:hover span{background:#ffe59b}
+.stm-booking__meet .stm-poster span{font-size:13px;padding:7px 10px;gap:6px}
+.stm-video-card video{display:block;background:#000;aspect-ratio:16/9;width:100%}
 :focus-visible{outline:3px solid #ffca54;outline-offset:-3px}
 #app{position:fixed;inset:0;height:100%;display:flex;flex-direction:column}
 #app:has(#booking:not([hidden])){top:var(--keyboard-top,0px);height:var(--keyboard-height,100%)}
@@ -67,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <script>
 (() => {
-  const content = {"band":"Spank The Monkey","genre":"90s & 2000s rock","email":"Booking@SpankTheMonkeyRocks.com","formspree":"https://formspree.io/f/myeyyvae","agentId":"agent_9401ktscyd0efq1r6k7ds27xcxq3","albums":[{"title":"Spank The Monkey","year":1996,"art":"art/spank-the-monkey-1996.webp","links":[{"label":"YouTube","url":"https://www.youtube.com/watch?v=ST5MF8qrT-4&list=OLAK5uy_lT6H8XCiHU5G0ioP9393pWnAH-Ivp0eb4"},{"label":"Spotify","url":"https://open.spotify.com/album/6oRYSzCLhXWNqmlyfQpt9I?si=N4_PfhGyTaCHqhMTyPIIig"},{"label":"Apple Music","url":"https://music.apple.com/us/album/spank-the-monkey/489771284"}]},{"title":"White Trash Lullabies","year":1999,"art":"art/white-trash-lullabies-1999.webp","links":[{"label":"YouTube","url":"https://www.youtube.com/watch?v=hCH1TjU-KYA&list=OLAK5uy_mgzMQCv46AlJ-WmEZ3nQ4C4Jef3yMwY94"},{"label":"Spotify","url":"https://open.spotify.com/album/1IwvTInyRSVwXVHkSrHzhT?si=-GMr4JQvRkGVG7tdwn1ncA"},{"label":"Apple Music","url":"https://music.apple.com/us/album/white-trash-lullabies/4011732"}]},{"title":"3","year":2001,"art":"art/3-2001.webp","links":[{"label":"YouTube","url":"https://www.youtube.com/watch?v=JUj4JtGbZVc&list=OLAK5uy_lXpKgSodIKyWDW3Y6TSkMnNIYvA4K4j8w"},{"label":"Spotify","url":"https://open.spotify.com/album/7oNpcvnyXUqIPKFwXEpyqr?si=xvBDiCMTTJevFmPLbjK0Zg"},{"label":"Apple Music","url":"https://music.apple.com/us/album/3/479463039"}]}],"photos":[{"src":"art/matt-neon-mobile.webp","alt":"Playing under neon lights","asset":"matt-neon-mobile.webp"},{"src":"art/heath-bw-mobile.webp","alt":"At the microphone in black and white","asset":"heath-bw-mobile.webp"},{"src":"art/joel-guitar-mobile.webp","alt":"On stage under purple lights","asset":"joel-guitar-mobile.webp"},{"src":"art/joe-stick-up-mobile.webp","alt":"A raised drumstick above the kit","asset":"joe-stick-up-mobile.webp"},{"src":"art/boudin-festival-hands-up-2024-mobile.webp","alt":"Hands in the air at an outdoor show","asset":"boudin-festival-hands-up-2024-mobile.webp"},{"src":"art/rice-festival-crowd-2023-mobile.webp","alt":"A crowd stretching down the street","asset":"rice-festival-crowd-2023-mobile.webp"},{"src":"art/matt-stage-2022-mobile.webp","alt":"Playing under the stage lights","asset":"matt-stage-2022-mobile.webp"}],"video":{"src":"assets/video/spank-promo-2023.mp4?v=6d8e4dd31152","poster":"art/spank-promo-2023-poster.jpg","caption":"2023 promo · archive lineup"},"social":[{"label":"Instagram","url":"https://www.instagram.com/spankthemonkeyban/"},{"label":"Spotify","url":"https://open.spotify.com/artist/5QQmPLrpzqJfXLnXwNua5G?si=ZMMGFkNcTFKZBqnOJ0IpNQ"}],"campaigns":{"utm_source":["facebook","instagram","newsletter","flyer"],"utm_medium":["social","qr","email","paid_social"],"utm_campaign":["heath","shows","booking","promo","house-lights-down","monkey-see","tear-here","liner-notes","barricade","big-screen"]},"shows":[{"isoDate":"2027-01-08","venue":"Coop’s on 621","city":"Gonzales, LA"},{"isoDate":"2027-01-16","venue":"Fat Cat Saloon","city":"Prairieville, LA"},{"isoDate":"2027-02-19","venue":"The Ruins","city":"Lafayette, LA"},{"isoDate":"2027-02-27","venue":"Fat Cat Saloon","city":"Prairieville, LA"},{"isoDate":"2027-03-19","venue":"Coop’s on 621","city":"Gonzales, LA"},{"isoDate":"2027-04-10","venue":"Strawberry Festival","city":"Ponchatoula, LA"},{"isoDate":"2027-04-17","venue":"Crowley Festival","city":"Crowley, LA"},{"isoDate":"2027-05-08","venue":"Fat Cat Saloon","city":"Prairieville, LA"},{"isoDate":"2027-05-28","venue":"Coop’s on 621","city":"Gonzales, LA"},{"isoDate":"2027-06-26","venue":"Fat Cat Saloon","city":"Prairieville, LA"}]};
+  const content = {"band":"Spank The Monkey","genre":"90s & 2000s rock","email":"Booking@SpankTheMonkeyRocks.com","formspree":"https://formspree.io/f/myeyyvae","agentId":"agent_9401ktscyd0efq1r6k7ds27xcxq3","albums":[{"title":"Spank The Monkey","year":1996,"art":"art/spank-the-monkey-1996.webp","links":[{"label":"YouTube","url":"https://www.youtube.com/watch?v=ST5MF8qrT-4&list=OLAK5uy_lT6H8XCiHU5G0ioP9393pWnAH-Ivp0eb4"},{"label":"Spotify","url":"https://open.spotify.com/album/6oRYSzCLhXWNqmlyfQpt9I?si=N4_PfhGyTaCHqhMTyPIIig"},{"label":"Apple Music","url":"https://music.apple.com/us/album/spank-the-monkey/489771284"}]},{"title":"White Trash Lullabies","year":1999,"art":"art/white-trash-lullabies-1999.webp","links":[{"label":"YouTube","url":"https://www.youtube.com/watch?v=hCH1TjU-KYA&list=OLAK5uy_mgzMQCv46AlJ-WmEZ3nQ4C4Jef3yMwY94"},{"label":"Spotify","url":"https://open.spotify.com/album/1IwvTInyRSVwXVHkSrHzhT?si=-GMr4JQvRkGVG7tdwn1ncA"},{"label":"Apple Music","url":"https://music.apple.com/us/album/white-trash-lullabies/4011732"}]},{"title":"3","year":2001,"art":"art/3-2001.webp","links":[{"label":"YouTube","url":"https://www.youtube.com/watch?v=JUj4JtGbZVc&list=OLAK5uy_lXpKgSodIKyWDW3Y6TSkMnNIYvA4K4j8w"},{"label":"Spotify","url":"https://open.spotify.com/album/7oNpcvnyXUqIPKFwXEpyqr?si=xvBDiCMTTJevFmPLbjK0Zg"},{"label":"Apple Music","url":"https://music.apple.com/us/album/3/479463039"}]}],"photos":[{"src":"art/heath-bw-mobile.webp","alt":"The singer looking up between songs, in black and white","asset":"heath-bw-mobile.webp"},{"src":"art/joel-guitar-mobile.webp","alt":"On stage under purple lights","asset":"joel-guitar-mobile.webp"},{"src":"art/matt-neon-mobile.webp","alt":"Playing under neon lights","asset":"matt-neon-mobile.webp"},{"src":"art/joe-stick-up-mobile.webp","alt":"A raised drumstick above the kit","asset":"joe-stick-up-mobile.webp"},{"src":"art/heath-leans-in-mobile.webp","alt":"Leaning into the microphone under blue stage lights","asset":"heath-leans-in-mobile.webp"}],"assistantIntro":{"src":"assets/booking-agent-intro.mp4?v=504185795d6b","poster":"assets/booking-agent-poster.jpg"},"video":{"src":"assets/video/spank-promo-2023.mp4?v=6d8e4dd31152","poster":"art/spank-promo-2023-poster.jpg","caption":"2023 promo · archive lineup"},"social":[{"label":"Instagram","url":"https://www.instagram.com/spankthemonkeyban/"},{"label":"Spotify","url":"https://open.spotify.com/artist/5QQmPLrpzqJfXLnXwNua5G?si=ZMMGFkNcTFKZBqnOJ0IpNQ"}],"campaigns":{"utm_source":["facebook","instagram","newsletter","flyer"],"utm_medium":["social","qr","email","paid_social"],"utm_campaign":["heath","shows","booking","promo","house-lights-down","monkey-see","tear-here","liner-notes","barricade","big-screen"]},"shows":[{"isoDate":"2027-01-08","venue":"Coop’s on 621","city":"Gonzales, LA"},{"isoDate":"2027-01-16","venue":"Fat Cat Saloon","city":"Prairieville, LA"},{"isoDate":"2027-02-19","venue":"The Ruins","city":"Lafayette, LA"},{"isoDate":"2027-02-27","venue":"Fat Cat Saloon","city":"Prairieville, LA"},{"isoDate":"2027-03-19","venue":"Coop’s on 621","city":"Gonzales, LA"},{"isoDate":"2027-04-10","venue":"Strawberry Festival","city":"Ponchatoula, LA"},{"isoDate":"2027-04-17","venue":"Crowley Festival","city":"Crowley, LA"},{"isoDate":"2027-05-08","venue":"Fat Cat Saloon","city":"Prairieville, LA"},{"isoDate":"2027-05-28","venue":"Coop’s on 621","city":"Gonzales, LA"},{"isoDate":"2027-06-26","venue":"Fat Cat Saloon","city":"Prairieville, LA"}]};
   const live = ["https://spankthemonkeyrocks.com","https://www.spankthemonkeyrocks.com"].includes(location.origin);
   const localDay = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -682,6 +689,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     .stm-booking__email button { min-height: 44px; padding: 6px 13px; font-size: .82rem; }
     .stm-booking__agent { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--stm-line); }
     .stm-booking .stm-booking__agent p { margin: 0 0 10px; color: var(--stm-muted); font-size: 15px; }
+    .stm-booking__meet { display: grid; grid-template-columns: min(36%, 166px) 1fr; gap: clamp(13px, 4vw, 24px); align-items: center; margin-bottom: 16px; }
+    .stm-booking__meet h3 { color: var(--stm-text); margin: 0 0 10px; font: 800 clamp(20px, 5.7vw, 30px)/1.1 var(--stm-font-body); letter-spacing: -.025em; }
+    .stm-booking__meet .stm-poster { padding: 0; border: 0; border-radius: var(--stm-radius); }
+    .stm-booking__meet img { width: 100%; display: block; aspect-ratio: 3/5; object-fit: cover; object-position: 50% 14%; border-radius: var(--stm-radius); }
+    .stm-booking__meet:has(video) { grid-template-columns: 1fr; }
+    .stm-booking__meet video { width: min(100%, 31svh, 320px); aspect-ratio: 9/16; justify-self: center; border-radius: var(--stm-radius); }
     .stm-booking__widget { margin-top: 14px; min-height: 0; }
     .stm-booking [data-widget]:empty { display: none; }
     .stm-booking__check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 9px 0; font-size: .95rem; font-weight: 700; cursor: pointer; }
@@ -1699,8 +1712,18 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
 
     <section class="stm-booking__agent" data-agent aria-labelledby="stm-booking-agent-title">
-      <h3 id="stm-booking-agent-title" class="stm-booking__eyebrow">Optional AI assistant</h3>
-      <p>Ask about pricing by text or voice. To reach the band, send the form or email us. The assistant can’t send an inquiry, arrange a callback or confirm a date.</p>
+      <div class="stm-booking__meet">
+        <button type="button" class="stm-poster" data-play="assistantIntro" aria-label="Watch the 10-second booking assistant intro">
+          <img loading="lazy" alt="Booking assistant in a Spank The Monkey shirt">
+          <span>0:10</span>
+        </button>
+        <div>
+          <h3 id="stm-booking-agent-title">Meet our AI booking assistant</h3>
+          <p>Watch the intro, then ask about pricing by voice or text.</p>
+          <p>To talk, allow microphone access when prompted. You can type without it.</p>
+        </div>
+      </div>
+      <p>To reach the band, send the form or email us. The assistant can’t send an inquiry, arrange a callback or confirm a date.</p>
       <label class="stm-booking__check"><input type="checkbox" data-draft-consent autocomplete="off" />
         <span>Let the assistant suggest details for this form<small>You choose what to add. Nothing is filled in or sent for you.</small></span>
       </label>
@@ -1735,6 +1758,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   const email = String(config.content.email || 'Booking@SpankTheMonkeyRocks.com');
   const band = String(config.content.band || 'Spank The Monkey');
   const live = config.live === true;
+  const intro = root.querySelector('[data-play="assistantIntro"]');
+  const portrait = intro.querySelector('img');
+  portrait.src = config.content.assistantIntro.poster;
+  if (!live) intro.replaceWith(portrait);
   const key = 'stm-booking-draft-v1';
   const attemptKey = 'stm-booking-attempt-v1';
   const eventFields = ['event_date', 'event_type', 'venue_city'];
@@ -2388,8 +2415,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stm-library .stm-video-card{overflow:hidden;margin:0;border:1px solid #35291e;border-radius:14px;background:var(--sl-card)}
 .stm-library .stm-video-image{aspect-ratio:16/9}
 .stm-library .stm-video-caption{padding:13px 15px;color:var(--sl-muted);font-size:.84rem}
-.stm-library .stm-video-link{display:block;margin-top:7px;color:#ff966e;font-weight:750;text-underline-offset:3px}
-.stm-library .stm-video-link.is-disabled{color:#927968;text-decoration:none}
 .stm-library .stm-cta{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:22px;padding:14px 16px;border:0;border-radius:10px;background:var(--sl-orange);color:#160a05;font:inherit;font-weight:850;text-align:left;cursor:pointer}
 .stm-library .stm-cta span{font-size:1.2rem}
 .stm-library .stm-cta:focus-visible,.stm-library a:focus-visible{outline:3px solid var(--sl-gold);outline-offset:3px}
@@ -2470,12 +2495,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   const night = 'saturate(.85) brightness(.98) contrast(1.05)', lifted = 'saturate(.8) brightness(.95) contrast(1.08)';
   const looks = {
     'matt-neon-mobile.webp': {at:'50% 52%', finish:night},
-    'heath-bw-mobile.webp': {at:'50% 22%'},
+    'heath-bw-mobile.webp': {at:'50% 16%'},
+    'heath-leans-in-mobile.webp': {at:'35% 35%', finish:night},
     'joel-guitar-mobile.webp': {at:'50% 80%', finish:night},
     'joe-stick-up-mobile.webp': {finish:lifted},
-    'boudin-festival-hands-up-2024-mobile.webp': {at:'50% 70%'},
-    'rice-festival-crowd-2023-mobile.webp': {at:'50% 80%', finish:night},
-    'matt-stage-2022-mobile.webp': {at:'50% 35%'}
   };
   for (const photo of content.photos) {
     const fig = make('figure','stm-photo');
@@ -2488,11 +2511,17 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
   const video = content.video;
   const caption = make('figcaption','stm-video-caption',video.caption);
+  const poster = image(video.poster,'Spank The Monkey promo poster','stm-video-image');
   if (live) {
-    caption.append(link('Open archive video ↗',video.src,'experience_video_link','stm-video-link'));
+    const play = make('button','stm-poster');
+    play.type = 'button';
+    play.dataset.play = 'video';
+    play.setAttribute('aria-label', 'Play the 2023 live promo');
+    play.append(poster, make('span', '', 'Play video'));
+    slot('video').append(play);
     root.querySelector('.stm-music-note').hidden = root.querySelector('.stm-video-note').hidden = true;
-  }
-  slot('video').append(image(video.poster,'Spank The Monkey promo poster','stm-video-image'), caption);
+  } else slot('video').append(poster);
+  slot('video').append(caption);
 })();
 </script>
 
@@ -2509,6 +2538,49 @@ button{font:inherit;color:inherit;cursor:pointer}
   const lookup = slug => rooms.find(item => item.slug === slug);
   const isPanel = name => Object.hasOwn(titles, name);
   let frame, previous, previousRoom = 0, homeOffset = 0;
+  // Both films stay local to their panel. No media request before a visitor taps.
+  let player;
+  function closePlayer() {
+    if (!player) return;
+    const {video, button} = player;
+    player = null;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.remove();
+    button.hidden = false;
+  }
+  if (STM.live) for (const button of drawer.querySelectorAll('[data-play]')) {
+    button.addEventListener('click', () => {
+      closePlayer();
+      const key = button.dataset.play;
+      const clip = STM.content[key];
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.poster = clip.poster;
+      video.setAttribute('aria-label', button.getAttribute('aria-label'));
+      video.src = clip.src;
+      player = {button, video};
+      button.hidden = true;
+      button.after(video);
+      video.addEventListener('play', () => STM.track(key === 'video' ? 'experience_video_play' : 'booking_agent_intro_video'), {once:true});
+      video.addEventListener('error', () => {
+        if (player?.video !== video) return;
+        closePlayer();
+        button.querySelector('span').textContent = 'Retry';
+        button.setAttribute('aria-label', 'Video unavailable. Retry playback');
+        button.focus({preventScroll:true});
+      });
+      // Native controls remain available if the browser requires another gesture.
+      video.play().catch(() => {});
+      video.focus({preventScroll:true});
+      video.scrollIntoView({block:'center'});
+    });
+  }
+  get('booking').querySelector('[data-open-agent]').addEventListener('click', closePlayer, true);
+  window.addEventListener('pagehide', closePlayer);
   if (location.protocol !== 'about:') history.scrollRestoration = 'manual';
   const inlineStack = [];
   const day = new Intl.DateTimeFormat('en-US', {month:'short',day:'numeric',timeZone:'UTC'});
@@ -2525,6 +2597,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     const entry = lookup(slug);
     const changed = STM.room !== slug;
     const wasPanel = STM.panel;
+    if (changed || panel !== wasPanel) closePlayer();
     if (panel && !wasPanel) previous = document.activeElement;
     STM.room = slug;
     STM.panel = panel;
