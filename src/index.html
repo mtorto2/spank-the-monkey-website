@@ -56,6 +56,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #roomTitle{font-size:14px;font-weight:700;letter-spacing:.04em;margin-right:auto}
 #panelTitle{margin:0;font-size:17px;flex:1;text-align:center}
 #panelBar{min-height:52px;position:sticky;top:0;z-index:10}
+/* Native hash navigation can scroll a direct booking link under the sticky bar. */
+#booking,#menu{scroll-margin-top:calc(80px + env(safe-area-inset-top,0px))}
 #panelBar button{min-width:76px}
 #menu{padding:14px}
 #menu button{width:100%;justify-content:space-between;border-bottom:1px solid #ffffff25;font-size:20px;min-height:62px}
