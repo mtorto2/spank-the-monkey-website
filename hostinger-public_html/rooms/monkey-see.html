@@ -115,7 +115,7 @@ nav button:active svg{transform:scale(.92)}
 @media (max-width:359px){.row .ven{font-size:19px}}
 
 /* wide: the face turns, type takes the open side */
-@media (min-width:900px) and (min-height:520px){
+@media (min-width:900px) and (min-height:520px) and (min-aspect-ratio: 4/3){
   .top-in{height:76px;padding:0 28px}
   .brand{width:auto}
   .brand h1{font-size:26px}
@@ -124,10 +124,10 @@ nav button:active svg{transform:scale(.92)}
   nav{position:fixed;z-index:7;top:env(safe-area-inset-top,0);right:20px;background:none;padding:8px 0;width:auto;grid-template-columns:repeat(4,auto)}
   nav button{grid-auto-flow:column;align-items:center;padding:0 18px;gap:10px;font-size:17px}
   .big{display:block;position:absolute;z-index:2;left:28px;top:0;height:var(--hz);width:min(38vw,900px)}
-  .big .d{position:absolute;left:0;bottom:calc(4vh + 44px);font-size:min(calc((var(--ear) - 40px)/4.95),13vh);line-height:.9}
+  .big .d{position:absolute;left:0;bottom:calc(4vh + 44px);font-size:min(calc((var(--ear) - 40px)/4.95),13vh,calc((var(--hz) - 4vh - 55px)/2.7));line-height:.9}
   .big p:last-child{position:absolute;left:4px;bottom:4vh;font:800 min(1.6vw,24px)/1 Archivo,sans-serif;color:var(--orange);white-space:nowrap}
   .slab{left:28px;right:auto;top:calc(var(--hz) + 3.4vh);bottom:auto;width:40vw;padding:0;background:none;grid-template-columns:auto;justify-content:start;gap:0}
-  .slab .when{order:1;font-size:min(calc((var(--ear) - 20px)/(.82*var(--n,5))),18vh);line-height:.86}
+  .slab .when{order:1;font-size:min(calc((var(--ear) - 20px)/(.82*var(--n,5))),16vh);line-height:.86}
   .slab .when i{display:block}
   .slab .yr{order:0;text-align:left;font:800 min(1.6vw,24px)/1 Archivo,sans-serif;display:flex;gap:.4em;margin-bottom:1.6vh}
   .slab .yr b{font:inherit;margin:0}
@@ -322,11 +322,11 @@ nav button:active svg{transform:scale(.92)}
   const FROM = { shows: 'L', live: 'R', book: 'M', records: 'E' };
   let box = { x: 0, y: 0, k: 1 };
   function frame() {
-    const w = home.clientWidth, h = home.clientHeight, wide = matchMedia('(min-width:900px) and (min-height:520px)').matches;
+    const w = home.clientWidth, h = home.clientHeight, wide = matchMedia('(min-width:900px) and (min-height:520px) and (min-aspect-ratio: 4/3)').matches;
     if (!w || !h) return;
     let k, x, y;
     if (wide) {
-      k = Math.max(h / 407, w / 760); y = 643 - h / k; x = 714 - w / k;
+      k = Math.min(h / 370, w / 620, Math.max(h / 407, w / 760)); y = 643 - h / k; x = 714 - w / k;
     } else {
       const free = h - $('#slab').offsetHeight;
       k = Math.min(w / 290, free / 236); x = 523 - w / k / 2;
