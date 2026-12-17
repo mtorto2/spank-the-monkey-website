@@ -41,7 +41,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #app{position:fixed;inset:0;height:100%;display:flex;flex-direction:column}
 #app:has(#booking:not([hidden])){top:var(--keyboard-top,0px);height:var(--keyboard-height,100%)}
 #home,#room,#drawer{flex:1;min-height:0}
-#home,#drawer{overflow:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
+#home,#drawer{overflow:auto;overscroll-behavior:contain}
+#drawer{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* No bottom padding here. Sticky offsets start inside it, which lifts the Next show bar off the screen edge. */
 #home{padding-top:env(safe-area-inset-top,0px)}
 #room{display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
 #roomStage{display:flex;position:relative;flex:1;min-height:0;background:#090909}
@@ -270,7 +272,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* --stm-p is one gesture per room, 0 at rest and 1 when finished. Hover or scroll drives it. */
 @property --stm-p{syntax:"<number>";inherits:true;initial-value:0}
 .stm-home{--bone:#fbfae2;--gold:#ffca54;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;
-  position:relative;container:stmhome/inline-size;overflow-x:clip;max-width:2000px;margin:0 auto calc(-1*env(safe-area-inset-bottom,0px));
+  position:relative;container:stmhome/inline-size;overflow-x:clip;max-width:2000px;margin:0 auto;
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);padding:0 var(--sr) 0 var(--sl);
   background:#000;color:var(--bone);font:500 15px/1.35 var(--ui);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .stm-home *,.stm-home ::before,.stm-home ::after{box-sizing:border-box}
 .stm-home button{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -405,7 +408,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stm-home .facts{margin:0;padding:0 4cqw 22px;color:#c9c4b4;font-size:14px}
 
 /* Next show and booking, always in reach */
-.stm-home .next{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) 31%;background:#000;border-top:1px solid #ffffff3d;padding-bottom:env(safe-area-inset-bottom,0px)}
+.stm-home .next{position:sticky;bottom:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) 31%;background:#000;border-top:1px solid #ffffff3d;margin:0 calc(-1*var(--sr)) 0 calc(-1*var(--sl));padding:0 var(--sr) env(safe-area-inset-bottom,0px) var(--sl)}
 .stm-home .next button{min-height:74px;display:flex;align-items:center}
 .stm-home .when2{position:relative;flex-wrap:wrap;align-content:center;gap:2px 12px;padding:8px 24px 8px 4cqw}
 .stm-home .when2 b{flex:none;font:400 clamp(24px,8cqw,34px)/.95 StmBowlby,Impact,sans-serif}
@@ -421,7 +424,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stm-home .next button:focus-visible{outline-color:#fff;outline-offset:-4px}
 .stm-home .book:focus-visible{outline-color:#000!important}
 
-@container stmhome (min-width:720px){
+@container stmhome (min-width:700px){
   .stm-home .line{height:30cqw}
   .stm-home .l1{background-position:30% 18%}.stm-home .l2{background-position:50% 4%}.stm-home .l3{background-position:50% 12%}.stm-home .l4{background-position:50% 14%}
   .stm-home h1{margin-top:-5.1cqw;padding:0 2.4cqw;font-size:7.75cqw;-webkit-text-stroke-width:.13em}
