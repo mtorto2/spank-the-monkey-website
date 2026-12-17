@@ -42,7 +42,7 @@ cite,em{font-style:italic}
 
 /* the case */
 .table{position:fixed;inset:var(--head) 0 var(--foot);overflow:hidden;background:#0a0d11;container-type:size}
-.case{position:absolute;inset:0}
+.case{position:absolute;inset:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 .lid,.disc,.hub{display:none}
 .spine{position:absolute;inset:0 auto 0 0;width:var(--spine);background:var(--orange);color:#12100f;overflow:hidden}
 .spine span{position:absolute;left:0;top:14px;width:var(--spine);writing-mode:vertical-rl;line-height:var(--spine);font-size:14px;white-space:nowrap}
@@ -146,7 +146,7 @@ figcaption{padding:8px 0 0;font-size:15px;line-height:1.35;color:var(--dim)}
 .ways{display:flex;gap:26px;margin-top:14px}
 .wide-cta{width:100%;min-height:54px;margin-top:22px;font-size:20px}
 /* track list */
-.tracks{position:fixed;inset:auto 0 0;z-index:9;height:var(--foot);padding-bottom:env(safe-area-inset-bottom,0px);background:#000}
+.tracks{position:fixed;inset:auto 0 0;z-index:9;height:var(--foot);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#000}
 .tracks ol{display:grid;grid-template-columns:repeat(6,1fr);height:100%}
 .tracks button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;border-top:3px solid #000;font-size:14px;line-height:1.1;color:var(--dim)}
 .tracks b{font-weight:500;font-size:19px;color:var(--bone)}

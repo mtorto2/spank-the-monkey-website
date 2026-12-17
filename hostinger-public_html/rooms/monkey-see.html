@@ -180,6 +180,15 @@ nav button:active svg{transform:scale(.92)}
   .slab .yr b{margin:0;font:inherit}
   .slab .where{font-size:clamp(15px,2.4vw,20px);overflow-wrap:anywhere}
   .slab.none .when{font-size:min(4vw,10vh)}
+  /* Sideways, the Dynamic Island covers about 60px of one edge. Color runs under it, words and buttons stay clear. */
+  :root{--l:max(16px,env(safe-area-inset-left,0px));--r:max(16px,env(safe-area-inset-right,0px))}
+  .top-in,.foot,.empty,.recs,.since,.pair,.book .pane{padding-left:var(--l);padding-right:var(--r)}
+  nav{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+  .slab{padding-right:max(2vw,env(safe-area-inset-right,0px))}
+  .view h2{padding-left:var(--l)}
+  .row{padding-left:var(--l);padding-right:env(safe-area-inset-right,0px)}
+  .lenses{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .x{right:max(10px,env(safe-area-inset-right,0px))}
 }
 </style>
 </head>
