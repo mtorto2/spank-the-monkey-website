@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+@@POLICY@@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>@@BAND@@ | Booking Themes Comparison (Offline Preview)</title>
+<style>
+@@FONTS@@
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--foreground,#f5f2eb);font:500 15px/1.4 system-ui,-apple-system,sans-serif;color-scheme:dark}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffca54;outline-offset:2px}
+.cmp-top{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #2c2c32;padding:8px 10px}
+.cmp-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:960px;margin:0 auto}
+.cmp-row+.cmp-row{margin-top:6px;padding-top:6px;border-top:1px solid #1e1e24}
+.cmp-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a8a59e;margin-right:4px}
+.cmp-btn{min-height:34px;padding:5px 10px;border-radius:7px;border:1px solid #35353d;background:#111116;color:#f5f2eb;font-size:12.5px;font-weight:700}
+@media(max-width:520px){.cmp-top{position:static}.cmp-btn{min-height:32px;padding:4px 8px;font-size:12px}}
+.cmp-btn:hover{background:#1c1c24}
+.cmp-btn[aria-pressed="true"]{background:#ffca54;border-color:#ffca54;color:#120d04}
+.cmp-btn--state[aria-pressed="true"]{background:#f5f2eb;border-color:#f5f2eb;color:#0a0a0c}
+.cmp-stage{padding:14px 10px 36px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.cmp-frame{width:100%;max-width:390px;border:1px solid #2a2a32;border-radius:14px;overflow:hidden;background:#090909;transition:max-width .15s ease}
+.cmp-frame[data-width="320"]{max-width:320px}
+.cmp-frame[data-width="390"]{max-width:390px}
+.cmp-frame[data-width="680"]{max-width:680px}
+.cmp-frame #drawer{background:#090909}
+.cmp-frame #drawer[data-booking-theme="house-lights-down"]{background:#050507}
+.cmp-frame #drawer[data-booking-theme="house-lights-down"] #panelBar{border-bottom:2px solid #37e05a;color:#fff3dc}
+.cmp-frame #drawer[data-booking-theme="monkey-see"]{background:#06070a}
+.cmp-frame #drawer[data-booking-theme="monkey-see"] #panelBar{border-bottom:3px solid #de0027;color:#fbfae2}
+.cmp-frame #drawer[data-booking-theme="tear-here"]{background:#0b0a09}
+.cmp-frame #drawer[data-booking-theme="tear-here"] #panelBar{border-bottom:2px dashed #e9e2d0;color:#e9e2d0}
+.cmp-frame #drawer[data-booking-theme="liner-notes"]{background:#0d1116}
+.cmp-frame #drawer[data-booking-theme="liner-notes"] #panelBar{border-bottom:2px solid #dc5f35;color:#dde3e6}
+.cmp-frame #drawer[data-booking-theme="barricade"]{background:#0a0c0b}
+.cmp-frame #drawer[data-booking-theme="barricade"] #panelBar{border-bottom:3px solid #ffd400;color:#fff}
+.cmp-frame #drawer[data-booking-theme="big-screen"]{background:#030306}
+.cmp-frame #drawer[data-booking-theme="big-screen"] #panelBar{border-bottom:2px solid #35c3f3;color:#fff}
+.cmp-bar{background:#000;border-bottom:1px solid #ffffff26;min-height:48px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700}
+.cmp-bar span{opacity:.78;font-size:13px}
+.cmp-bar strong{font-size:16px}
+.cmp-note{width:100%;max-width:680px;background:#0e0e12;border:1px solid #282832;border-radius:10px;padding:12px 14px;font-size:13px;color:#c9c5bc}
+.cmp-note summary{cursor:pointer;font-weight:700;color:#ffca54;min-height:36px;display:flex;align-items:center}
+.cmp-note pre{margin:8px 0 0;padding:10px;border-radius:6px;background:#050508;color:#c5f0d2;font:12px/1.45 ui-monospace,"SF Mono",Menlo,monospace;overflow:auto}
+.cmp-frame:not([data-width="680"]) .stm-booking__row{grid-template-columns:minmax(0,1fr)}
+.cmp-frame:not([data-width="680"]) .stm-booking__card{padding:18px}
+.cmp-note code{overflow-wrap:anywhere;font-family:ui-monospace,"SF Mono",Menlo,monospace;color:#f7efe6;font-size:12px}
+.cmp-note ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+@media(max-width:500px){.cmp-size{display:none}}
+</style>
+<script>
+@@BOOT@@
+</script>
+</head>
+<body>
+<header class="cmp-top">
+  <div class="cmp-row" role="group" aria-label="Booking theme">
+    <span class="cmp-label">Theme</span>
+    <button class="cmp-btn" type="button" data-pick="neutral" aria-pressed="false">Neutral</button>
+    <button class="cmp-btn" type="button" data-pick="house-lights-down" aria-pressed="true">House Lights Down</button>
+    <button class="cmp-btn" type="button" data-pick="monkey-see" aria-pressed="false">Monkey See</button>
+    <button class="cmp-btn" type="button" data-pick="tear-here" aria-pressed="false">Tear Here</button>
+    <button class="cmp-btn" type="button" data-pick="liner-notes" aria-pressed="false">Liner Notes</button>
+    <button class="cmp-btn" type="button" data-pick="barricade" aria-pressed="false">Barricade</button>
+    <button class="cmp-btn" type="button" data-pick="big-screen" aria-pressed="false">Big Screen</button>
+  </div>
+  <div class="cmp-row" role="group" aria-label="State and viewport">
+    <span class="cmp-label">State</span>
+    <button class="cmp-btn cmp-btn--state" type="button" data-state="event" aria-pressed="true">1 Event</button>
+    <button class="cmp-btn cmp-btn--state" type="button" data-state="contact" aria-pressed="false">2 Contact</button>
+    <button class="cmp-btn cmp-btn--state" type="button" data-state="review" aria-pressed="false">3 Review</button>
+    <button class="cmp-btn cmp-btn--state" type="button" data-state="error" aria-pressed="false">Error</button>
+    <button class="cmp-btn cmp-btn--state" type="button" data-state="confirmed" aria-pressed="false">Confirmed</button>
+    <button class="cmp-btn cmp-btn--state" type="button" data-state="draft" aria-pressed="false">AI Draft</button>
+    <span class="cmp-label cmp-size" style="margin-left:auto">Width</span>
+    <button class="cmp-btn cmp-size" type="button" data-size="320" aria-pressed="false">320</button>
+    <button class="cmp-btn cmp-size" type="button" data-size="390" aria-pressed="true">390</button>
+    <button class="cmp-btn cmp-size" type="button" data-size="680" aria-pressed="false">680</button>
+  </div>
+</header>
+
+<main class="cmp-stage">
+  <div class="cmp-frame" id="frame" data-width="390">
+    <div id="drawer" data-booking-theme="house-lights-down">
+      <div class="cmp-bar" id="panelBar">
+        <span>Preview</span><strong>Booking</strong><span>Offline</span>
+      </div>
+      <div id="panels">
+        <div id="booking">@@BOOKING@@</div>
+      </div>
+    </div>
+  </div>
+
+  <details class="cmp-note">
+    <summary>Shared attribution state &amp; direct room campaign links (offline preview · zero sends)</summary>
+    <p>One shared form engine powers all seven views above. Switching themes keeps the exact draft, validation, Formspree contract, and ElevenLabs opt-in boundary intact. Preview mode keeps sending and the AI widget disabled.</p>
+    <pre id="attrOut"></pre>
+    <ul>
+      <li><code>/?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=booking#house-lights-down/booking</code></li>
+      <li><code>/?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=monkey-see#monkey-see/booking</code></li>
+      <li><code>/?utm_source=flyer&amp;utm_medium=qr&amp;utm_campaign=tear-here#tear-here/booking</code></li>
+      <li><code>/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=liner-notes#liner-notes/booking</code></li>
+      <li><code>/?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=barricade#barricade/booking</code></li>
+      <li><code>/?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=big-screen#big-screen/booking</code></li>
+      <li><code>/booking/?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=booking#barricade</code> (redirects to <code>#barricade/booking</code>)</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+(() => {
+  const drawer = document.getElementById('drawer');
+  const frame = document.getElementById('frame');
+  const booking = document.querySelector('.stm-booking');
+  const form = booking.querySelector('form');
+  const status = booking.querySelector('[data-status]');
+  const draftPanel = booking.querySelector('[data-draft]');
+  const draftList = booking.querySelector('[data-draft-list]');
+  const attrOut = document.getElementById('attrOut');
+  const sample = {
+    event_date: '2027-06-19',
+    event_type: 'Festival',
+    venue_city: 'Downtown Stage, Baton Rouge, LA',
+    set_length: '2 x 90 minutes',
+    production_notes: 'Full PA and monitor rig on site; 5 PM load-in.',
+    contact_name: 'Sample Buyer',
+    email: 'buyer@example.invalid',
+    phone: '(225) 555-0148'
+  };
+  const labels = {
+    event_date: 'Event date', event_type: 'Event type', venue_city: 'Venue and city',
+    set_length: 'Desired set length', production_notes: 'Production needs',
+    contact_name: 'Contact name', email: 'Email', phone: 'Phone'
+  };
+  let currentTheme = 'house-lights-down';
+  const refreshAttr = () => {
+    attrOut.textContent = JSON.stringify({
+      analytics_props: STM.attribution(),
+      formspree_safe_attribution: STM.inquiryAttribution()
+    }, null, 2);
+  };
+  const setTheme = (slug) => {
+    currentTheme = slug;
+    STM.room = slug === 'neutral' ? '' : slug;
+    STM.panel = 'booking';
+    if (slug !== 'neutral') STM.noteExperience(slug);
+    drawer.dataset.bookingTheme = slug;
+    document.dispatchEvent(new CustomEvent('stm:theme', { detail: { theme: slug } }));
+    document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === slug)));
+    refreshAttr();
+  };
+  const ensureSample = () => {
+    for (const [k, v] of Object.entries(sample)) {
+      const f = form.elements.namedItem(k);
+      if (f && !f.value) f.value = v;
+    }
+  };
+  const showStepOnly = (name) => {
+    booking.querySelectorAll('[data-step]').forEach((s) => { s.hidden = s.dataset.step !== name; });
+    booking.querySelectorAll('[data-progress]').forEach((p) => {
+      if (p.dataset.progress === name) p.setAttribute('aria-current', 'step');
+      else p.removeAttribute('aria-current');
+    });
+  };
+  const renderReview = () => {
+    const dl = booking.querySelector('[data-review]');
+    dl.replaceChildren();
+    for (const [k, label] of Object.entries(labels)) {
+      const row = document.createElement('div');
+      row.className = 'stm-booking__review-row';
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      const f = form.elements.namedItem(k);
+      const raw = f ? f.value.trim() : '';
+      dd.textContent = k === 'event_date' && raw
+        ? new Date(raw + 'T12:00').toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'})
+        : (raw || 'Not provided');
+      row.append(dt, dd);
+      dl.append(row);
+    }
+  };
+  const renderSampleDraft = () => {
+    draftList.replaceChildren();
+    const rows = [
+      { label: 'Event date', val: 'June 19, 2027', old: '' },
+      { label: 'Venue and city', val: 'Riverfront Amphitheater, Lafayette, LA', old: 'Downtown Stage, Baton Rouge, LA' },
+      { label: 'Event type', val: 'Festival', old: '' }
+    ];
+    for (const item of rows) {
+      const row = document.createElement('label');
+      row.className = 'stm-booking__check';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = !item.old;
+      const span = document.createElement('span');
+      const t = document.createElement('small'); t.textContent = item.label;
+      const b = document.createElement('b'); b.textContent = item.val;
+      span.append(t, b);
+      if (item.old) {
+        const rep = document.createElement('small');
+        rep.textContent = 'Replaces: ' + item.old;
+        span.append(rep);
+      }
+      row.append(box, span);
+      draftList.append(row);
+    }
+    draftPanel.hidden = false;
+  };
+  const setState = (state) => {
+    draftPanel.hidden = true;
+    status.textContent = '';
+    status.dataset.kind = '';
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    if (state === 'event') {
+      showStepOnly('event');
+    } else if (state === 'contact') {
+      ensureSample();
+      showStepOnly('contact');
+    } else if (state === 'review') {
+      ensureSample();
+      renderReview();
+      showStepOnly('review');
+    } else if (state === 'error') {
+      ensureSample();
+      showStepOnly('contact');
+      const emailField = form.elements.namedItem('email');
+      if (emailField) emailField.setAttribute('aria-invalid', 'true');
+      status.dataset.kind = 'error';
+      status.textContent = 'Your inquiry was not sent. Please check: email. Then review and send again.';
+    } else if (state === 'confirmed') {
+      booking.querySelectorAll('[data-step]').forEach((s) => { s.hidden = true; });
+      booking.querySelectorAll('[data-progress]').forEach((p) => p.removeAttribute('aria-current'));
+      status.dataset.kind = 'success';
+      status.textContent = 'Thanks. Your inquiry was sent to Spank The Monkey. The date is not booked until the band confirms it with you.';
+    } else if (state === 'draft') {
+      ensureSample();
+      showStepOnly('event');
+      renderSampleDraft();
+      draftPanel.scrollIntoView({ block: 'nearest' });
+    }
+    document.querySelectorAll('[data-state]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === state)));
+  };
+  document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.pick)));
+  document.querySelectorAll('[data-state]').forEach((b) => b.addEventListener('click', () => setState(b.dataset.state)));
+  document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => {
+    frame.dataset.width = b.dataset.size;
+    document.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  const initialHash = location.hash.slice(1).split('/')[0];
+  const valid = ['neutral','house-lights-down','monkey-see','tear-here','liner-notes','barricade','big-screen'];
+  setTheme(valid.includes(initialHash) ? initialHash : 'house-lights-down');
+  setState('event');
+})();
+</script>
+</body>
+</html>

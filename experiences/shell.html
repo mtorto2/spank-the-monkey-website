@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+@@POLICY@@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>@@BAND@@</title>
+<meta name="description" content="@@BAND@@ plays @@GENRE@@ across Louisiana and the Gulf South. Find upcoming shows, hear original music or book the band for your event.">
+<link rel="canonical" href="https://spankthemonkeyrocks.com/">
+@@ICONS@@
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="@@BAND@@">
+<meta property="og:site_name" content="@@BAND@@">
+<meta property="og:description" content="@@GENRE@@ from Louisiana. Find upcoming shows, hear original music or book the band.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spankthemonkeyrocks.com/">
+<meta property="og:image" content="https://spankthemonkeyrocks.com/assets/logo-patriot.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="@@BAND@@ logo featuring a monkey in American flag sunglasses">
+<script type="application/ld+json">@@SCHEMA@@</script>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#000;color:#fff;font:16px/1.4 system-ui,sans-serif}
+[hidden]{display:none!important}
+button,a{touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer}
+.stm-poster{position:relative;display:block;width:100%;padding:0;border:0;background:none}
+.stm-poster:focus-visible{outline:3px solid #ffcc56;outline-offset:2px}
+.stm-poster span{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;border-radius:50px;background:#ffcc56;color:#160c04;padding:9px 15px;white-space:nowrap;font:800 15px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px #0006}
+.stm-poster span::before{content:"";border:6px solid transparent;border-left:10px solid currentColor;border-right:none}
+.stm-poster:hover span{background:#ffe59b}
+.stm-booking__meet .stm-poster span{font-size:13px;padding:7px 10px;gap:6px}
+.stm-video-card video{display:block;background:#000;aspect-ratio:16/9;width:100%}
+:focus-visible{outline:3px solid #ffca54;outline-offset:-3px}
+#app{position:fixed;inset:0;height:100%;display:flex;flex-direction:column}
+#app:has(#booking:not([hidden])){top:var(--keyboard-top,0px);height:var(--keyboard-height,100%)}
+#home,#room,#drawer{flex:1;min-height:0}
+#home,#drawer{overflow:auto;overscroll-behavior:contain}
+#drawer{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* No bottom padding here. Sticky offsets start inside it, which lifts the Next show bar off the screen edge. */
+#home{padding-top:env(safe-area-inset-top,0px)}
+#room{display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+#roomStage{display:flex;position:relative;flex:1;min-height:0;background:#090909}
+#roomWait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:12px;text-align:center;color:#faf7ef}
+#roomRetry{background:var(--stm-orange,#ffca54);color:var(--stm-btn-ink,#101010);font-weight:750;min-height:48px;padding:0 24px;border:0;border-radius:var(--stm-btn-radius,6px)}
+#roomWait:not([hidden]) + iframe{visibility:hidden}
+#room iframe{border:0;background:#090909;width:100%;flex:1;min-height:0}
+#drawer{background:#090909}
+#app[data-theme] #drawer{background:var(--stm-bg)}
+#app[data-theme] .topbar{border-bottom:2px solid var(--bar-color,var(--stm-orange));color:var(--stm-text)}
+#app[data-theme] .topbar .book{background:var(--stm-orange);color:var(--stm-btn-ink);border-radius:var(--stm-btn-radius)}
+#app[data-theme] .topbar .book:hover{filter:brightness(1.12)}
+#app[data-theme] #roomTitle{font:normal 21px/1 var(--stm-font-display)}
+#app[data-theme="big-screen"]{--bar-color:#35c3f3}
+#app[data-theme="tear-here"]{--bar-color:#e9e2d0}
+#app[data-theme="tear-here"] .topbar{border-bottom-style:dashed}
+#app[data-theme="liner-notes"]{--bar-color:#dc5f35}
+#menuRoom:empty{display:none}
+#panels{margin:0 auto;max-width:680px}
+@media(min-width:640px){#drawer[data-booking-theme] #panels{padding:18px 14px 28px}}
+.stm-library:has(.stm-page:not([hidden])){display:block}
+#drawer:has(#booking:not([hidden]),#menu:not([hidden])) .stm-library{display:none}
+.topbar{background:#000;border-bottom:1px solid #ffffff26;padding:env(safe-area-inset-top,0px) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:center;gap:4px}
+.topbar button,#menu button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 clamp(8px,2vw,18px);font-size:14px;font-weight:700;color:#f9f6ef;border:0;background:none;border-radius:7px}
+.topbar button:hover,#menu button:hover{background:#ffffff19}
+.topbar .home{margin-right:auto}
+.topbar svg{width:16px;height:16px}
+.topbar .book{background:#ffca54;color:#151006;min-height:44px;margin-block:4px}
+.topbar .book:hover{background:#ffe39e}
+#roomTitle{font-size:14px;font-weight:700;letter-spacing:.04em;margin-right:auto}
+#panelTitle:focus{outline:none}
+.stm-social{display:flex;flex-wrap:wrap;gap:0 18px;color:var(--stm-gold,#ffca54);font:700 15px/1.3 system-ui,sans-serif}
+.stm-social > *{display:flex;align-items:center;min-height:46px;color:inherit;text-underline-offset:4px}
+#home .stm-social{padding:0 4cqw 6px}
+@media(min-width:900px){#home .stm-social{padding-inline:2.6cqw}}
+#panelTitle{margin:0;font-size:17px;flex:1;text-align:center}
+#panelBar{min-height:52px;position:sticky;top:0;z-index:10}
+/* Native hash navigation can scroll a direct booking link under the sticky bar. */
+#booking,#menu{scroll-margin-top:calc(80px + env(safe-area-inset-top,0px))}
+#panelBar button{min-width:76px}
+#menu{padding:14px}
+#menu button{width:100%;justify-content:space-between;border-bottom:1px solid #ffffff25;font-size:20px;min-height:62px}
+#menu button::after{content:'→';color:#ffca54}
+@media(max-width:700px){#roomTitle{display:none}}
+@media(max-width:354px){.topbar{gap:0}.topbar button{font-size:13px;padding-inline:7px}}
+</style>
+<script>
+@@BOOT@@
+</script>
+</head>
+<body>
+<div id="app">
+<main id="home">
+  <noscript><p style="padding:16px">Book @@BAND@@ by email at <a style="color:#ffca54;overflow-wrap:anywhere" href="mailto:@@EMAIL@@">@@EMAIL@@</a>. Enable JavaScript for shows and the booking form.</p></noscript>
+  @@HOME@@
+</main>
+<section id="room" aria-label="Band experience" hidden>
+  <nav class="topbar" aria-label="Band navigation">
+    <button class="home" data-home><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg>All six</button>
+    <span id="roomTitle"></span>
+    <button data-panel="shows">Shows</button>
+    <button data-panel="menu">More</button>
+    <button class="book" data-panel="booking">Book us</button>
+  </nav>
+  <div id="roomStage">
+    <div id="roomWait" hidden>
+      <span id="roomStatus" role="status"></span>
+      <button id="roomRetry" hidden>Try again</button>
+    </div>
+  </div>
+</section>
+<main id="drawer" hidden>
+  <header class="topbar" id="panelBar">
+    <button data-close-panel>‹ Back</button><h1 id="panelTitle" tabindex="-1"></h1><button data-home>All six</button>
+  </header>
+  <div id="panels">
+    <nav id="menu" aria-label="Explore the band" hidden>
+      <p class="stm-kicker" id="menuRoom"></p>
+      <button data-panel="video">Video</button>
+      <button data-panel="photos">Photos</button>
+      <button data-panel="music">Music</button>
+      <button data-panel="shows">Shows</button>
+      <button data-panel="booking">Book the band</button>
+      <div class="stm-social" role="group" aria-label="Follow the band"></div>
+    </nav>
+    <div id="booking" hidden>@@BOOKING@@</div>
+    @@LIBRARY@@
+  </div>
+</main>
+</div>
+<script id="rooms" type="application/json">@@ROOMS@@</script>
+<script>
+@@ROUTER@@
+</script>
+</body>
+</html>

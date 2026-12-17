@@ -1,0 +1,1792 @@
+<section class="stm-booking" data-theme="neutral" aria-label="Booking inquiry">
+  <style>
+    .stm-booking {
+      --stm-bg: #080706;
+      --stm-card: #191511;
+      --stm-surface: #0e0c0a;
+      --stm-text: #f7efe6;
+      --stm-muted: #c8b8a7;
+      --stm-orange: #f05a28;
+      --stm-gold: #f0b429;
+      --stm-line: #514337;
+      --stm-input-border: #665545;
+      --stm-placeholder: #a89989;
+      --stm-btn-ink: #180b05;
+      --stm-sec-border: #806b55;
+      --stm-error-bg: #26120d;
+      --stm-error-border: #ffb19c;
+      --stm-error-text: #ffb19c;
+      --stm-ok-bg: #102011;
+      --stm-ok-border: #7dd45a;
+      --stm-ok-text: #a6e781;
+      --stm-radius: 10px;
+      --stm-btn-radius: 999px;
+      --stm-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --stm-font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--stm-text);
+      font: 500 16px/1.5 var(--stm-font-body);
+      color-scheme: dark;
+    }
+    .stm-booking *, .stm-booking *::before, .stm-booking *::after { box-sizing: border-box; }
+    .stm-booking [hidden] { display: none !important; }
+    .stm-booking__card {
+      position: relative;
+      border: 0;
+      border-radius: 0;
+      background: radial-gradient(100% 80% at 100% 0%, rgb(240 90 40 / 12%), transparent 70%), var(--stm-card);
+      padding: 16px clamp(16px, 5vw, 32px) 22px;
+      box-shadow: 0 18px 55px rgb(0 0 0 / 35%);
+    }
+    .stm-booking__motif {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 0 0 14px;
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .stm-booking__motif-left, .stm-booking__motif-right { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .stm-booking__eyebrow { margin: 0 0 6px; color: var(--stm-gold); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .stm-booking h2 { margin: 0; font-family: var(--stm-font-display); font-size: clamp(1.65rem, 7vw, 2.25rem); line-height: 1.08; letter-spacing: -.035em; }
+    .stm-booking__intro { margin: 9px 0 14px; max-width: 52ch; color: var(--stm-muted); }
+    .stm-booking__progress { display: flex; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .stm-booking__progress li { flex: 1; padding-top: 10px; border-top: 3px solid var(--stm-line); color: var(--stm-muted); font-size: .78rem; font-weight: 750; min-width: 0; }
+    .stm-booking__progress li[aria-current="step"] { border-color: var(--stm-orange); color: var(--stm-text); }
+    .stm-booking__fields { display: grid; gap: 10px; }
+    .stm-booking__field { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; color: var(--stm-text); font-size: .92rem; font-weight: 700; min-width: 0; }
+    .stm-booking__field small { color: var(--stm-muted); font-size: .78rem; font-weight: 500; }
+    .stm-booking input, .stm-booking select, .stm-booking textarea {
+      width: 100%; min-height: 48px; border: 1px solid var(--stm-input-border); border-radius: var(--stm-radius); padding: 11px 13px;
+      background: var(--stm-surface); color: var(--stm-text); font: inherit; font-size: 16px; font-weight: 500; min-width: 0;
+    }
+    .stm-booking input[type="date"] { appearance: none; max-width: 100%; }
+    .stm-booking input::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+    .stm-booking select option { background: var(--stm-surface); color: var(--stm-text); }
+    .stm-booking [aria-invalid="true"] { border-color: var(--stm-error-border); }
+    .stm-booking textarea { min-height: 112px; resize: vertical; }
+    .stm-booking input::placeholder, .stm-booking textarea::placeholder { color: var(--stm-placeholder); opacity: 1; }
+    .stm-booking input:focus-visible, .stm-booking select:focus-visible, .stm-booking textarea:focus-visible,
+    .stm-booking button:focus-visible, .stm-booking a:focus-visible { outline: 3px solid var(--stm-gold); outline-offset: 3px; }
+    .stm-booking__row { display: grid; gap: 10px; align-items: start; }
+    .stm-booking__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .stm-booking button { min-height: 48px; border: 1px solid transparent; border-radius: var(--stm-btn-radius); padding: 11px 18px; color: var(--stm-text); font: inherit; font-size: .92rem; font-weight: 800; cursor: pointer; }
+    .stm-booking button:disabled { cursor: default; opacity: .75; }
+    .stm-booking__primary { flex: 1; background: var(--stm-orange); color: var(--stm-btn-ink) !important; }
+    .stm-booking__secondary { border-color: var(--stm-sec-border) !important; background: transparent; }
+    .stm-booking__review { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--stm-line); }
+    .stm-booking__review-row { display: grid; grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--stm-line); overflow-wrap: anywhere; }
+    .stm-booking__review dt { color: var(--stm-muted); font-size: .83rem; }
+    .stm-booking__review dd { margin: 0; font-weight: 700; white-space: pre-wrap; }
+    .stm-booking__status { margin: 14px 0 0; color: var(--stm-muted); }
+    .stm-booking__status:empty { display: none; }
+    .stm-booking [data-status] { margin: 0 0 16px; scroll-margin-top: 68px; outline: 0; }
+    .stm-booking [data-status][data-kind="error"],
+    .stm-booking [data-status][data-kind="success"] {
+      padding: 12px 14px;
+      border-radius: var(--stm-radius);
+      border: 1px solid var(--stm-line);
+      font-weight: 650;
+    }
+    .stm-booking__status[data-kind="error"] { color: var(--stm-error-text); }
+    .stm-booking [data-status][data-kind="error"] { background: var(--stm-error-bg); border-color: var(--stm-error-border); }
+    .stm-booking__status[data-kind="success"] { color: var(--stm-ok-text); }
+    .stm-booking [data-status][data-kind="success"] { background: var(--stm-ok-bg); border-color: var(--stm-ok-border); }
+    .stm-booking__agent > .stm-booking__actions button { flex: 1 1 auto; }
+    .stm-booking__email { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--stm-line); color: var(--stm-muted); font-size: .9rem; }
+    .stm-booking__email strong { display: block; color: var(--stm-text); font-size: clamp(14px, 4vw, 16px); overflow-wrap: anywhere; }
+    .stm-booking__email-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; }
+    .stm-booking__email a, .stm-booking__agent a { color: var(--stm-gold); font-weight: 750; }
+    .stm-booking__email button { min-height: 44px; padding: 6px 13px; font-size: .82rem; }
+    .stm-booking__agent { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--stm-line); }
+    .stm-booking .stm-booking__agent p { margin: 0 0 10px; color: var(--stm-muted); font-size: 15px; }
+    .stm-booking__meet { display: grid; grid-template-columns: min(36%, 166px) 1fr; gap: clamp(13px, 4vw, 24px); align-items: center; margin-bottom: 16px; }
+    .stm-booking__meet h3 { color: var(--stm-text); margin: 0 0 10px; font: 800 clamp(20px, 5.7vw, 30px)/1.1 var(--stm-font-body); letter-spacing: -.025em; }
+    .stm-booking__meet .stm-poster { padding: 0; border: 0; border-radius: var(--stm-radius); }
+    .stm-booking__meet img { width: 100%; display: block; aspect-ratio: 3/5; object-fit: cover; object-position: 50% 14%; border-radius: var(--stm-radius); }
+    .stm-booking__meet:has(video) { grid-template-columns: 1fr; }
+    .stm-booking__meet video { width: min(100%, 31svh, 320px); aspect-ratio: 9/16; justify-self: center; border-radius: var(--stm-radius); }
+    .stm-booking__widget { margin-top: 14px; min-height: 0; }
+    .stm-booking [data-widget]:empty { display: none; }
+    .stm-booking__check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 9px 0; font-size: .95rem; font-weight: 700; cursor: pointer; }
+    .stm-booking__check span { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+    .stm-booking__check b { white-space: pre-wrap; }
+    .stm-booking__check small { color: var(--stm-muted); font-size: .84rem; font-weight: 500; }
+    .stm-booking .stm-booking__check input { flex: none; width: 24px; height: 24px; min-height: 0; margin: 0; padding: 0; accent-color: var(--stm-orange); }
+    .stm-booking__draft { margin: 14px 0; padding: 14px; border: 1px solid var(--stm-gold); border-radius: 14px; background: var(--stm-surface); scroll-margin-top: 68px; }
+    .stm-booking__draft h4 { margin: 0 0 4px; font-size: 1.05rem; }
+    /* Keep the page controls clear of the minimized chat launcher. */
+    .stm-booking[data-assistant] { padding-bottom: calc(200px + env(safe-area-inset-bottom, 0px)); }
+    .stm-booking elevenlabs-convai {
+      --el-base: #131313; --el-base-primary: #fff; --el-base-subtle: #d1cbc2;
+      --el-base-hover: #292929; --el-base-active: #353535; --el-base-border: #82786c;
+      --el-accent: #ffca54; --el-accent-hover: #ffda87; --el-accent-active: #eeb442;
+      --el-accent-primary: #120e08;
+    }
+    .stm-booking__trap { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; }
+    .stm-booking details { margin: 0; }
+    .stm-booking details summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--stm-gold); font-size: 15px; font-weight: 700; }
+    .stm-booking details summary::before { content: "+"; font-weight: bold; margin-right: 8px; }
+    .stm-booking details[open] summary::before { content: "−"; }
+    .stm-booking h3 { scroll-margin-top: 68px; }
+    .stm-booking [data-step="review"] .stm-booking__actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .stm-booking [data-step="review"] .stm-booking__actions button { padding-inline: 6px; }
+    .stm-booking [data-submit] { grid-column: 1 / -1; }
+    .stm-booking [data-copy-status]:empty { display: none; }
+
+    /* =====================================================================
+       1. HOUSE LIGHTS DOWN — Illuminated backstage lighting console
+       ===================================================================== */
+    #app[data-theme="house-lights-down"],
+    .stm-booking[data-theme="house-lights-down"] {
+      --stm-bg: #050507;
+      --stm-card: #101116;
+      --stm-surface: #07080c;
+      --stm-text: #fff3dc;
+      --stm-muted: #c2bdb4;
+      --stm-orange: #37e05a;
+      --stm-gold: #ff9a2e;
+      --stm-line: #33363f;
+      --stm-input-border: #555966;
+      --stm-placeholder: #9a968e;
+      --stm-btn-ink: #041508;
+      --stm-sec-border: #5a5f6f;
+      --stm-error-bg: #24100c;
+      --stm-error-border: #ff6b4a;
+      --stm-error-text: #ffc0b0;
+      --stm-ok-bg: #0b2113;
+      --stm-ok-border: #37e05a;
+      --stm-ok-text: #a8f7ba;
+      --stm-radius: 3px;
+      --stm-btn-radius: 3px;
+      --stm-font-display: StmGobo, "Arial Narrow", Impact, sans-serif;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__card {
+      background:
+        radial-gradient(90% 45% at 22% 0%, rgb(61 103 255 / 16%), transparent 65%),
+        radial-gradient(80% 40% at 85% 0%, rgb(255 47 168 / 12%), transparent 65%),
+        linear-gradient(180deg, #171922 0%, #101116 140px, #0b0c10 100%);
+      border: 1px solid #2c303b;
+      box-shadow: inset 0 1px 0 rgb(255 243 220 / 12%), 0 22px 60px rgb(0 0 0 / 55%);
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__motif {
+      display: flex;
+      padding: 8px 10px;
+      background: #08090d;
+      border: 1px solid #2e323d;
+      border-top: 2px solid #3d67ff;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      color: #fff3dc;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__motif-left::before {
+      content: "";
+      width: 44px;
+      height: 8px;
+      flex: none;
+      background:
+        radial-gradient(circle 3.5px at 4px 4px, #3d67ff 90%, transparent),
+        radial-gradient(circle 3.5px at 16px 4px, #ff2fa8 90%, transparent),
+        radial-gradient(circle 3.5px at 28px 4px, #ff9a2e 90%, transparent),
+        radial-gradient(circle 3.5px at 40px 4px, #fff3dc 90%, transparent);
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__motif-right {
+      color: #37e05a;
+      font-size: .7rem;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__eyebrow {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      color: #ffad52;
+      letter-spacing: .14em;
+    }
+    .stm-booking[data-theme="house-lights-down"] h2 {
+      font-size: clamp(1.95rem, 8.2vw, 2.7rem);
+      line-height: .96;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      color: #fff3dc;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__progress {
+      gap: 6px;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__progress li {
+      padding: 8px 8px 8px 10px;
+      border-top: 1px solid #2c303b;
+      border-left: 4px solid #3a3e4c;
+      background: #090a0e;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: .72rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__progress li[aria-current="step"] {
+      border-left-color: #37e05a;
+      border-top-color: #37e05a;
+      background: #102016;
+      color: #fff3dc;
+      box-shadow: inset 0 0 18px rgb(55 224 90 / 16%);
+    }
+    .stm-booking[data-theme="house-lights-down"] input,
+    .stm-booking[data-theme="house-lights-down"] select,
+    .stm-booking[data-theme="house-lights-down"] textarea {
+      border: 1px solid #323642;
+      border-bottom: 3px solid #6b6e78;
+      background: #06070a;
+    }
+    .stm-booking[data-theme="house-lights-down"] input:focus,
+    .stm-booking[data-theme="house-lights-down"] select:focus,
+    .stm-booking[data-theme="house-lights-down"] textarea:focus {
+      border-bottom-color: #fff3dc;
+      background: #0c0e14;
+    }
+    .stm-booking[data-theme="house-lights-down"] [aria-invalid="true"] {
+      border-color: #ff6b4a;
+      border-bottom-color: #ff6b4a;
+      background: #1d0d0a;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__primary {
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 40%), 0 0 18px rgb(55 224 90 / 18%);
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__secondary {
+      background: #161821;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__review dt {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      text-transform: uppercase;
+      font-size: .74rem;
+      color: #ffad52;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__email,
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__agent {
+      margin-top: 16px;
+      padding: 14px;
+      background: #0a0b10;
+      border: 1px solid #2b2f3a;
+      border-left: 3px solid #3d67ff;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__agent {
+      border-left-color: #ff2fa8;
+    }
+    .stm-booking[data-theme="house-lights-down"] .stm-booking__draft {
+      border-radius: 3px;
+      border: 1px solid #ff9a2e;
+      border-left: 4px solid #ff9a2e;
+      background: #14110b;
+    }
+    .stm-booking[data-theme="house-lights-down"] [data-status][data-kind="error"],
+    .stm-booking[data-theme="house-lights-down"] [data-status][data-kind="success"] {
+      border-left-width: 4px;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: .9rem;
+    }
+
+    /* =====================================================================
+       2. MONKEY SEE — Flag badge red, white & blue
+       ===================================================================== */
+    #app[data-theme="monkey-see"],
+    .stm-booking[data-theme="monkey-see"] {
+      --stm-bg: #050608;
+      --stm-card: #0c0e13;
+      --stm-surface: #0c1720;
+      --stm-text: #fbfae2;
+      --stm-muted: #d2d0be;
+      --stm-orange: #de0027;
+      --stm-gold: #faa654;
+      --stm-line: #23495c;
+      --stm-input-border: #1d8bb5;
+      --stm-placeholder: #9cb6c4;
+      --stm-btn-ink: #fbfae2;
+      --stm-sec-border: #1d8bb5;
+      --stm-error-bg: #290910;
+      --stm-error-border: #ff5770;
+      --stm-error-text: #ffc2cb;
+      --stm-ok-bg: #081e27;
+      --stm-ok-border: #5fe0b4;
+      --stm-ok-text: #d7ffef;
+      --stm-radius: 6px 6px 14px 14px;
+      --stm-btn-radius: 8px;
+      --stm-font-display: StmBowlby, Impact, "Arial Black", sans-serif;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__card {
+      background: #0a0c10;
+      border: 3px solid #fbfae2;
+      box-shadow: inset 0 0 0 3px #0a0c10, inset 0 0 0 5px #157599;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__motif {
+      display: flex;
+      margin: -4px 0 14px;
+      padding: 10px 12px;
+      background: linear-gradient(90deg, #de0027 0 12px, #fbfae2 12px 17px, #157599 17px 100%);
+      color: #fbfae2;
+      border: 2px solid #fbfae2;
+      padding-left: 26px;
+      letter-spacing: .09em;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__motif-right {
+      color: #fbfae2;
+      font-family: var(--stm-font-display);
+      font-weight: 400;
+      letter-spacing: .04em;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__eyebrow {
+      color: #faa654;
+      font-weight: 900;
+      letter-spacing: .12em;
+    }
+    .stm-booking[data-theme="monkey-see"] h2 {
+      font-size: clamp(1.38rem, 5.8vw, 1.98rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -.01em;
+      color: #fbfae2;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__progress {
+      gap: 6px;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__progress li {
+      padding: 8px 6px;
+      text-align: center;
+      border: 2px solid #1d8bb5;
+      border-radius: 6px 6px 12px 12px;
+      background: #0d161d;
+      color: #d7e3e8;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: .74rem;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__progress li[aria-current="step"] {
+      background: #de0027;
+      border-color: #fbfae2;
+      color: #fbfae2;
+      box-shadow: 3px 3px 0 #157599;
+    }
+    .stm-booking[data-theme="monkey-see"] input,
+    .stm-booking[data-theme="monkey-see"] select,
+    .stm-booking[data-theme="monkey-see"] textarea {
+      border: 2px solid #1d8bb5;
+      border-radius: 6px 6px 14px 14px;
+      background: #0c1720;
+    }
+    .stm-booking[data-theme="monkey-see"] [aria-invalid="true"] {
+      border-color: #ff5770;
+      box-shadow: 0 0 0 2px rgb(222 0 39 / 45%);
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__primary {
+      border: 2px solid #fbfae2;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      box-shadow: 3px 3px 0 #157599;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__secondary {
+      background: #0d1a24;
+      border-width: 2px;
+      color: #fbfae2;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__review {
+      border-top: 5px solid #de0027;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__review-row {
+      border-bottom: 2px solid #223c4a;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__review dt {
+      color: #faa654;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: .76rem;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__email,
+    .stm-booking[data-theme="monkey-see"] .stm-booking__agent {
+      margin-top: 16px;
+      padding: 14px;
+      border: 2px solid #1d8bb5;
+      border-radius: 8px;
+      background: #0a141c;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__agent {
+      border-color: #fbfae2;
+      box-shadow: inset 0 4px 0 #de0027;
+    }
+    .stm-booking[data-theme="monkey-see"] .stm-booking__draft {
+      border: 2px solid #faa654;
+      border-radius: 8px;
+      background: #14120c;
+      box-shadow: 3px 3px 0 #de0027;
+    }
+    .stm-booking[data-theme="monkey-see"] [data-status][data-kind="error"],
+    .stm-booking[data-theme="monkey-see"] [data-status][data-kind="success"] {
+      border-width: 3px;
+      border-radius: 8px;
+    }
+
+    /* =====================================================================
+       3. TEAR HERE — Xeroxed gig poster
+       ===================================================================== */
+    #app[data-theme="tear-here"],
+    .stm-booking[data-theme="tear-here"] {
+      --stm-bg: #0b0a09;
+      --stm-card: #13110e;
+      --stm-surface: #1b1813;
+      --stm-text: #e9e2d0;
+      --stm-muted: #c7beaa;
+      --stm-orange: #ff5a1f;
+      --stm-gold: #b7ff2a;
+      --stm-line: #5b5548;
+      --stm-input-border: #4d473b;
+      --stm-placeholder: #a49c89;
+      --stm-btn-ink: #0d0c0a;
+      --stm-sec-border: #e9e2d0;
+      --stm-error-bg: #291208;
+      --stm-error-border: #ff5a1f;
+      --stm-error-text: #ffc2ab;
+      --stm-ok-bg: #152108;
+      --stm-ok-border: #b7ff2a;
+      --stm-ok-text: #ddff99;
+      --stm-radius: 0px;
+      --stm-btn-radius: 0px;
+      --stm-font-display: StmAnton, Impact, "Arial Narrow", sans-serif;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__card {
+      background:
+        radial-gradient(rgb(233 226 208 / 6%) 1px, transparent 1.2px) 0 0 / 7px 7px,
+        #13110e;
+      border: 2px solid #e9e2d0;
+      border-top: 6px solid #ff5a1f;
+      box-shadow: 0 20px 55px rgb(0 0 0 / 55%);
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__motif {
+      display: flex;
+      padding: 14px 10px 10px;
+      margin-bottom: 14px;
+      background: #1b1813;
+      border-bottom: 3px dashed #e9e2d0;
+      font-family: "Courier New", ui-monospace, Menlo, monospace;
+      color: #e9e2d0;
+      position: relative;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__motif::before,
+    .stm-booking[data-theme="tear-here"] .stm-booking__motif::after {
+      content: "";
+      width: 22px;
+      height: 4px;
+      background: linear-gradient(90deg, #77746c, #e5e0d4, #66635b);
+      border-radius: 1px;
+      position: absolute;
+      top: 5px;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__motif::before { left: 8px; }
+    .stm-booking[data-theme="tear-here"] .stm-booking__motif::after { right: 8px; }
+    .stm-booking[data-theme="tear-here"] .stm-booking__motif-right {
+      background: #b7ff2a;
+      color: #0d0c0a;
+      padding: 2px 7px;
+      font-family: var(--stm-font-display);
+      font-weight: 400;
+      letter-spacing: .06em;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__eyebrow {
+      font-family: "Courier New", ui-monospace, Menlo, monospace;
+      color: #ff7f50;
+      letter-spacing: .12em;
+    }
+    .stm-booking[data-theme="tear-here"] h2 {
+      font-size: clamp(1.9rem, 8vw, 2.65rem);
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: #e9e2d0;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__field {
+      font-family: "Courier New", ui-monospace, Menlo, monospace;
+      font-size: .88rem;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__progress {
+      gap: 0;
+      border: 2px dashed #5b5548;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__progress li {
+      padding: 9px 6px;
+      text-align: center;
+      border-top: 0;
+      border-right: 2px dashed #5b5548;
+      font-family: "Courier New", ui-monospace, Menlo, monospace;
+      text-transform: uppercase;
+      font-size: .74rem;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__progress li:last-child { border-right: 0; }
+    .stm-booking[data-theme="tear-here"] .stm-booking__progress li[aria-current="step"] {
+      background: #ff5a1f;
+      color: #0d0c0a;
+      font-weight: 900;
+    }
+    .stm-booking[data-theme="tear-here"] input,
+    .stm-booking[data-theme="tear-here"] select,
+    .stm-booking[data-theme="tear-here"] textarea {
+      border: 1px solid #3f3a30;
+      border-bottom: 3px solid #e9e2d0;
+      background: #1b1813;
+      font-family: var(--stm-font-body);
+    }
+    .stm-booking[data-theme="tear-here"] input:focus,
+    .stm-booking[data-theme="tear-here"] select:focus,
+    .stm-booking[data-theme="tear-here"] textarea:focus {
+      border-bottom-color: #b7ff2a;
+      background: #212416;
+    }
+    .stm-booking[data-theme="tear-here"] [aria-invalid="true"] {
+      border-bottom-color: #ff5a1f;
+      background: #2d1409;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__primary {
+      font-family: var(--stm-font-display);
+      font-weight: 400;
+      font-size: 1.15rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0 #e9e2d0;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__secondary {
+      border-style: dashed !important;
+      border-width: 2px;
+      background: #1a1712;
+      font-family: "Courier New", ui-monospace, Menlo, monospace;
+      text-transform: uppercase;
+      font-size: .84rem;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__review { border-top: 3px dashed #e9e2d0; }
+    .stm-booking[data-theme="tear-here"] .stm-booking__review-row { border-bottom: 2px dashed #5b5548; }
+    .stm-booking[data-theme="tear-here"] .stm-booking__review dt {
+      font-family: "Courier New", ui-monospace, Menlo, monospace;
+      color: #b7ff2a;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__email,
+    .stm-booking[data-theme="tear-here"] .stm-booking__agent {
+      margin-top: 18px;
+      padding: 14px 12px;
+      border-top: 3px dashed #e9e2d0;
+      border-left: 2px dashed #5b5548;
+      border-right: 2px dashed #5b5548;
+      background: #171410;
+    }
+    .stm-booking[data-theme="tear-here"] .stm-booking__draft {
+      border-radius: 0;
+      border: 2px dashed #b7ff2a;
+      background: #171b0d;
+    }
+    .stm-booking[data-theme="tear-here"] [data-status][data-kind="error"],
+    .stm-booking[data-theme="tear-here"] [data-status][data-kind="success"] {
+      border-width: 3px;
+      font-family: "Courier New", ui-monospace, Menlo, monospace;
+    }
+
+    /* =====================================================================
+       4. LINER NOTES — 90s CD booklet reply card
+       ===================================================================== */
+    #app[data-theme="liner-notes"],
+    .stm-booking[data-theme="liner-notes"] {
+      --stm-bg: #10141a;
+      --stm-card: #151b23;
+      --stm-surface: #0b0f14;
+      --stm-text: #dde3e6;
+      --stm-muted: #b0bcc6;
+      --stm-orange: #e86c42;
+      --stm-gold: #f0906d;
+      --stm-line: rgb(221 227 230 / 24%);
+      --stm-input-border: #556370;
+      --stm-placeholder: #909fab;
+      --stm-btn-ink: #0b0f14;
+      --stm-sec-border: #637280;
+      --stm-error-bg: #231414;
+      --stm-error-border: #f3a58c;
+      --stm-error-text: #f7bcae;
+      --stm-ok-bg: #10211a;
+      --stm-ok-border: #8dd6b2;
+      --stm-ok-text: #c2f0d9;
+      --stm-radius: 2px;
+      --stm-btn-radius: 2px;
+      --stm-font-display: StmNyght, Georgia, "Times New Roman", serif;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__card {
+      background:
+        repeating-linear-gradient(90deg, rgb(221 227 230 / 7%) 0 1px, transparent 1px 4px) 0 0 / 12px 100% no-repeat,
+        linear-gradient(180deg, #19202a 0%, #141a22 100%);
+      border: 1px solid rgb(221 227 230 / 22%);
+      border-left: 10px solid #dc5f35;
+      padding-left: clamp(20px, 5.5vw, 34px);
+      box-shadow: 0 22px 60px rgb(0 0 0 / 50%);
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__motif {
+      display: flex;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgb(221 227 230 / 24%);
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: none;
+      color: #b0bcc6;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__motif-right {
+      color: #f0906d;
+      font-variant-numeric: tabular-nums;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__eyebrow {
+      text-transform: none;
+      letter-spacing: .03em;
+      font-weight: 600;
+      font-size: .88rem;
+      color: #f0906d;
+    }
+    .stm-booking[data-theme="liner-notes"] h2 {
+      font-weight: 400;
+      font-size: clamp(1.75rem, 7vw, 2.4rem);
+      line-height: 1.08;
+      letter-spacing: -.015em;
+      color: #dde3e6;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__progress {
+      gap: 12px;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__progress li {
+      border-top: 2px solid rgb(221 227 230 / 22%);
+      padding-top: 8px;
+      font-weight: 600;
+      font-size: .84rem;
+      color: #a9b4bd;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__progress li[aria-current="step"] {
+      border-top-color: #dc5f35;
+      color: #dde3e6;
+    }
+    .stm-booking[data-theme="liner-notes"] input,
+    .stm-booking[data-theme="liner-notes"] select,
+    .stm-booking[data-theme="liner-notes"] textarea {
+      border: 1px solid #4e5b68;
+      border-bottom: 1.5px solid #dde3e6;
+      background: #0b0f14;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__primary {
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__secondary {
+      background: rgb(221 227 230 / 4%);
+      font-weight: 600;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__review-row {
+      border-bottom: 1px dotted rgb(221 227 230 / 32%);
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__review dt {
+      font-family: var(--stm-font-display);
+      font-size: .96rem;
+      color: #b0bcc6;
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__email,
+    .stm-booking[data-theme="liner-notes"] .stm-booking__agent {
+      border-top: 1px solid rgb(221 227 230 / 24%);
+    }
+    .stm-booking[data-theme="liner-notes"] .stm-booking__draft {
+      border-radius: 2px;
+      border: 1px solid rgb(221 227 230 / 32%);
+      border-left: 4px solid #dc5f35;
+      background: #0e131a;
+    }
+    .stm-booking[data-theme="liner-notes"] [data-status][data-kind="error"],
+    .stm-booking[data-theme="liner-notes"] [data-status][data-kind="success"] {
+      border-left-width: 3px;
+    }
+
+    /* =====================================================================
+       5. BARRICADE — Backstage credentials / all-access laminate pass
+       ===================================================================== */
+    #app[data-theme="barricade"],
+    .stm-booking[data-theme="barricade"] {
+      --stm-bg: #0a0c0b;
+      --stm-card: #131716;
+      --stm-surface: #1b201f;
+      --stm-text: #ffffff;
+      --stm-muted: #c5ccd2;
+      --stm-orange: #ffd400;
+      --stm-gold: #ffd400;
+      --stm-line: rgb(255 255 255 / 22%);
+      --stm-input-border: #767f7c;
+      --stm-placeholder: #a4aeab;
+      --stm-btn-ink: #0a0c0b;
+      --stm-sec-border: #8c9693;
+      --stm-error-bg: #2a1210;
+      --stm-error-border: #ff8e7e;
+      --stm-error-text: #ffc5bc;
+      --stm-ok-bg: #0d2314;
+      --stm-ok-border: #7de894;
+      --stm-ok-text: #c2f8cc;
+      --stm-radius: 2px;
+      --stm-btn-radius: 2px;
+      --stm-font-display: StmSaira, Impact, "Arial Narrow", sans-serif;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__card {
+      background: #121615;
+      border: 2px solid #444d4a;
+      border-radius: 14px;
+      padding-top: 26px;
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%), 0 22px 60px rgb(0 0 0 / 55%);
+    }
+    /* Lanyard die-cut punch slot at the top of the pass */
+    .stm-booking[data-theme="barricade"] .stm-booking__card::before {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 11px;
+      margin: -12px auto 12px;
+      border-radius: 999px;
+      background: #060707;
+      border: 1.5px solid #596360;
+      box-shadow: inset 0 2px 4px rgb(0 0 0 / 85%);
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__motif {
+      display: flex;
+      padding: 14px 12px 8px;
+      margin-bottom: 14px;
+      background: #ffd400;
+      color: #0a0c0b;
+      font-family: var(--stm-font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      position: relative;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__motif::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 7px;
+      background: repeating-linear-gradient(-45deg, #0a0c0b 0 8px, #ffd400 8px 16px);
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__motif-right {
+      background: #0a0c0b;
+      color: #ffd400;
+      padding: 1px 7px;
+      font-size: .88rem;
+      letter-spacing: .08em;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__eyebrow {
+      color: #ffd400;
+      letter-spacing: .12em;
+      font-weight: 800;
+    }
+    .stm-booking[data-theme="barricade"] h2 {
+      font-size: clamp(2rem, 8.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: .9;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__progress {
+      gap: 6px;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__progress li {
+      padding: 8px 6px;
+      text-align: center;
+      border: 1px solid #4d5754;
+      background: #181d1c;
+      font-family: var(--stm-font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__progress li[aria-current="step"] {
+      background: #ffd400;
+      border-color: #ffd400;
+      color: #0a0c0b;
+    }
+    .stm-booking[data-theme="barricade"] input,
+    .stm-booking[data-theme="barricade"] select,
+    .stm-booking[data-theme="barricade"] textarea {
+      border: 1.5px solid #6c7572;
+      background: #1b201f;
+    }
+    .stm-booking[data-theme="barricade"] input:focus,
+    .stm-booking[data-theme="barricade"] select:focus,
+    .stm-booking[data-theme="barricade"] textarea:focus {
+      border-color: #ffd400;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__primary {
+      font-family: var(--stm-font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__secondary {
+      background: #191e1d;
+      border-width: 2px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__review {
+      border-top: 3px solid #ffd400;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__review dt {
+      color: #ffd400;
+      text-transform: uppercase;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__email,
+    .stm-booking[data-theme="barricade"] .stm-booking__agent {
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid #3c4542;
+      border-top: 3px solid #ffd400;
+      background: #0e1211;
+    }
+    /* Subtle decorative credential barcode band on the pass footer */
+    .stm-booking[data-theme="barricade"] .stm-booking__email::after {
+      content: "";
+      display: block;
+      height: 12px;
+      margin-top: 12px;
+      opacity: .34;
+      background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 4px, #fff 4px 5px, transparent 5px 9px, #ffd400 9px 12px, transparent 12px 15px);
+    }
+    .stm-booking[data-theme="barricade"] .stm-booking__draft {
+      border-radius: 4px;
+      border: 2px solid #ffd400;
+      background: #16180c;
+    }
+    .stm-booking[data-theme="barricade"] [data-status][data-kind="error"],
+    .stm-booking[data-theme="barricade"] [data-status][data-kind="success"] {
+      border-left-width: 5px;
+    }
+
+    /* =====================================================================
+       6. BIG SCREEN — LED concert display
+       ===================================================================== */
+    #app[data-theme="big-screen"],
+    .stm-booking[data-theme="big-screen"] {
+      --stm-bg: #030306;
+      --stm-card: #090811;
+      --stm-surface: #0e0c18;
+      --stm-text: #ffffff;
+      --stm-muted: #c2bbe0;
+      --stm-orange: #ff12d0;
+      --stm-gold: #35c3f3;
+      --stm-line: #322c4a;
+      --stm-input-border: #3d3759;
+      --stm-placeholder: #9d96bc;
+      --stm-btn-ink: #07040a;
+      --stm-sec-border: #35c3f3;
+      --stm-error-bg: #241906;
+      --stm-error-border: #ffc23d;
+      --stm-error-text: #ffe18f;
+      --stm-ok-bg: #07202b;
+      --stm-ok-border: #35c3f3;
+      --stm-ok-text: #bceeff;
+      --stm-radius: 0px;
+      --stm-btn-radius: 2px;
+      --stm-font-body: "Trebuchet MS", Inter, ui-sans-serif, system-ui, sans-serif;
+      --stm-font-display: StmJersey, ui-monospace, Menlo, monospace;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__card {
+      background:
+        radial-gradient(circle, rgb(125 110 185 / 17%) 1px, transparent 1.5px) 0 0 / 8px 8px,
+        #08070f;
+      border: 2px solid #2b2642;
+      border-top: 4px solid #ff12d0;
+      box-shadow: inset 0 1px 0 rgb(53 195 243 / 45%), 0 22px 60px rgb(0 0 0 / 65%);
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__motif {
+      display: flex;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      background:
+        radial-gradient(circle, rgb(255 18 208 / 28%) 1.2px, transparent 1.8px) 0 0 / 6px 6px,
+        #05040a;
+      border: 1px solid #35c3f3;
+      font-family: var(--stm-font-display);
+      font-size: 1.08rem;
+      font-weight: 400;
+      letter-spacing: .06em;
+      color: #35c3f3;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__motif-right {
+      color: #ff6ce1;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__eyebrow {
+      color: #35c3f3;
+      letter-spacing: .12em;
+    }
+    .stm-booking[data-theme="big-screen"] h2 {
+      font-size: clamp(1.95rem, 8.2vw, 2.75rem);
+      font-weight: 400;
+      line-height: .94;
+      letter-spacing: .02em;
+      color: #fff;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__progress {
+      gap: 6px;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__progress li {
+      padding: 8px 6px;
+      text-align: center;
+      border: 1px solid #383254;
+      border-bottom: 3px solid #383254;
+      background: #0e0c18;
+      font-family: var(--stm-font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: .05em;
+      color: #c2bbe0;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__progress li[aria-current="step"] {
+      background: #35c3f3;
+      border-color: #35c3f3;
+      border-bottom-color: #ff12d0;
+      color: #05050a;
+    }
+    .stm-booking[data-theme="big-screen"] input,
+    .stm-booking[data-theme="big-screen"] select,
+    .stm-booking[data-theme="big-screen"] textarea {
+      border: 1px solid #2f2a46;
+      border-bottom: 0;
+      padding-bottom: 14px;
+      background:
+        radial-gradient(circle, #6c6492 0 1.5px, transparent 2px) 0 100% / 6px 7px repeat-x,
+        #0e0c18;
+    }
+    .stm-booking[data-theme="big-screen"] input:focus,
+    .stm-booking[data-theme="big-screen"] select:focus,
+    .stm-booking[data-theme="big-screen"] textarea:focus {
+      background:
+        radial-gradient(circle, #35c3f3 0 1.6px, transparent 2.1px) 0 100% / 6px 7px repeat-x,
+        #0b222e;
+    }
+    .stm-booking[data-theme="big-screen"] [aria-invalid="true"] {
+      border-color: #ffc23d;
+      background:
+        radial-gradient(circle, #ffc23d 0 1.6px, transparent 2.1px) 0 100% / 6px 7px repeat-x,
+        #221908;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__primary {
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      border: 1px solid #ff7be6;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__secondary {
+      background: #0e0c18;
+      border-width: 1.5px;
+      color: #d6f4ff;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__review {
+      border-top: 2px solid #ff12d0;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__review-row {
+      border-bottom: 1px dotted #4a436c;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__review dt {
+      color: #35c3f3;
+      text-transform: uppercase;
+      font-size: .78rem;
+      letter-spacing: .06em;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__email,
+    .stm-booking[data-theme="big-screen"] .stm-booking__agent {
+      margin-top: 16px;
+      padding: 14px;
+      background: #0b0a14;
+      border: 1px solid #2d2846;
+      border-top: 2px solid #35c3f3;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__agent {
+      border-top-color: #ff12d0;
+    }
+    .stm-booking[data-theme="big-screen"] .stm-booking__draft {
+      border-radius: 2px;
+      border: 2px solid #35c3f3;
+      background: #071923;
+    }
+    .stm-booking[data-theme="big-screen"] [data-status][data-kind="error"],
+    .stm-booking[data-theme="big-screen"] [data-status][data-kind="success"] {
+      border-width: 2px;
+    }
+
+    @media (min-width: 560px) {
+      .stm-booking__row--two { grid-template-columns: 1fr 1fr; }
+      .stm-booking__row--date { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 640px) {
+      .stm-booking__card { border-radius: 18px; border: 1px solid var(--stm-line); padding: 26px 32px; }
+      .stm-booking[data-theme="tear-here"] .stm-booking__card,
+      .stm-booking[data-theme="liner-notes"] .stm-booking__card,
+      .stm-booking[data-theme="big-screen"] .stm-booking__card { border-radius: 2px; }
+      .stm-booking[data-theme="house-lights-down"] .stm-booking__card { border-radius: 4px; }
+      .stm-booking[data-theme="monkey-see"] .stm-booking__card { border-radius: 10px; }
+      .stm-booking[data-theme="barricade"] .stm-booking__card { border-radius: 16px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      /* No fill mode. A retained transform would trap the fixed chat widget in this card. */
+      .stm-booking__card { animation: stm-booking-enter 220ms ease-out; }
+      @keyframes stm-booking-enter { from { opacity: .75; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    }
+  </style>
+
+  <div class="stm-booking__card">
+    <div class="stm-booking__motif" data-theme-motif aria-hidden="true">
+      <span class="stm-booking__motif-left" data-theme-kicker></span>
+      <span class="stm-booking__motif-right" data-theme-code></span>
+    </div>
+    <p class="stm-booking__eyebrow">Spank The Monkey</p>
+    <h2>Tell us about your event.</h2>
+    <p class="stm-booking__intro">Send this form to ask about availability and pricing. Nothing is booked until the band confirms it with you.</p>
+
+    <ol class="stm-booking__progress" aria-label="Inquiry progress">
+      <li data-progress="event" aria-current="step">1 Event</li>
+      <li data-progress="contact">2 Contact</li>
+      <li data-progress="review">3 Review</li>
+    </ol>
+
+    <p class="stm-booking__status" data-status role="status" aria-live="polite" tabindex="-1"></p>
+    <form class="stm-booking__form" method="POST" novalidate>
+      <section data-step="event" aria-labelledby="stm-booking-event-title">
+        <h3 id="stm-booking-event-title" class="stm-booking__eyebrow">Event details</h3>
+        <div class="stm-booking__fields">
+          <div class="stm-booking__row stm-booking__row--date">
+            <label class="stm-booking__field"><span>Event date <span aria-hidden="true">*</span></span>
+              <input type="date" name="event_date" required autocomplete="off" />
+
+            </label>
+            <label class="stm-booking__field"><span>Event type <span aria-hidden="true">*</span></span>
+              <select name="event_type" required>
+                <option value="" selected disabled>Select an event type</option>
+                <option>Venue show</option><option>Festival</option><option>Casino</option>
+                <option>Private event</option><option>Corporate event</option><option>Other</option>
+              </select>
+            </label>
+          </div>
+          <label class="stm-booking__field"><span>Venue and city <span aria-hidden="true">*</span></span>
+            <input name="venue_city" autocomplete="organization" required maxlength="160" placeholder="Venue name, city, state" />
+          </label>
+          <details><summary>Set length and production notes</summary>
+          <div class="stm-booking__row stm-booking__row--two">
+            <label class="stm-booking__field"><span>Desired set length <span aria-hidden="true">· optional</span></span>
+              <input name="set_length" maxlength="100" placeholder="For example, 2 x 90 minutes" />
+            </label>
+            <label class="stm-booking__field"><span>Production needs <span aria-hidden="true">· optional</span></span>
+              <textarea name="production_notes" rows="3" maxlength="1000" placeholder="PA, stage, load-in, or other details"></textarea>
+            </label>
+          </div>
+          </details>
+        </div>
+        <label class="stm-booking__trap" aria-hidden="true">Leave this blank<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        <div class="stm-booking__actions"><button class="stm-booking__primary" type="button" data-next="contact">Continue to contact</button></div>
+      </section>
+
+      <section data-step="contact" aria-labelledby="stm-booking-contact-title" hidden>
+        <h3 id="stm-booking-contact-title" class="stm-booking__eyebrow">Your contact details</h3>
+        <div class="stm-booking__fields">
+          <label class="stm-booking__field"><span>Your name <span aria-hidden="true">*</span></span>
+            <input name="contact_name" autocomplete="name" required maxlength="120" />
+          </label>
+          <label class="stm-booking__field"><span>Email address <span aria-hidden="true">*</span></span>
+            <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="254" />
+          </label>
+          <label class="stm-booking__field"><span>Phone number <span aria-hidden="true">· optional</span></span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="40" />
+          </label>
+        </div>
+        <div class="stm-booking__actions">
+          <button class="stm-booking__secondary" type="button" data-back="event">Back to event</button>
+          <button class="stm-booking__primary" type="button" data-next="review">Review inquiry</button>
+        </div>
+      </section>
+
+      <section data-step="review" aria-labelledby="stm-booking-review-title" hidden>
+        <h3 id="stm-booking-review-title" class="stm-booking__eyebrow">Review before sending</h3>
+        <p class="stm-booking__intro">Check the details below, then send your inquiry.</p>
+        <dl class="stm-booking__review" data-review></dl>
+        <div class="stm-booking__actions">
+          <button class="stm-booking__secondary" type="button" data-back="contact">Edit contact</button>
+          <button class="stm-booking__secondary" type="button" data-back="event">Edit event</button>
+          <button class="stm-booking__primary" type="submit" data-submit>Send inquiry</button>
+        </div>
+      </section>
+    </form>
+
+    <div class="stm-booking__email">
+      <span>Prefer email?</span>
+      <strong data-address></strong>
+      <div class="stm-booking__email-actions">
+        <button class="stm-booking__secondary" type="button" data-copy-email>Copy email</button>
+        <a data-email-link hidden>Write an email</a>
+        <span data-copy-status role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <section class="stm-booking__agent" data-agent aria-labelledby="stm-booking-agent-title">
+      <div class="stm-booking__meet">
+        <button type="button" class="stm-poster" data-play="assistantIntro" aria-label="Watch the 10-second booking assistant intro">
+          <img loading="lazy" alt="Booking assistant in a Spank The Monkey shirt">
+          <span>0:10</span>
+        </button>
+        <div>
+          <h3 id="stm-booking-agent-title">Meet our AI booking assistant</h3>
+          <p>Watch the intro, then ask about pricing by voice or text.</p>
+          <p>To talk, allow microphone access when prompted. You can type without it.</p>
+        </div>
+      </div>
+      <p>To reach the band, send the form or email us. The assistant can’t send an inquiry, arrange a callback or confirm a date.</p>
+      <label class="stm-booking__check"><input type="checkbox" data-draft-consent autocomplete="off" />
+        <span>Let the assistant suggest details for this form<small>You choose what to add. Nothing is filled in or sent for you.</small></span>
+      </label>
+      <div class="stm-booking__draft" data-draft role="group" aria-labelledby="stm-booking-draft-title" hidden>
+        <h4 id="stm-booking-draft-title" tabindex="-1">Suggested by the assistant</h4>
+        <p>AI can mishear details. Check each one before you add it.</p>
+        <div data-draft-list></div>
+        <div class="stm-booking__actions">
+          <button class="stm-booking__secondary" type="button" data-draft-discard>Discard</button>
+          <button class="stm-booking__primary" type="button" data-draft-add>Add to form</button>
+        </div>
+      </div>
+      <p class="stm-booking__status" data-agent-status role="status" aria-live="polite"></p>
+      <p id="stm-ai-disclosure">Opening the AI assistant means you agree to recording of your chat or call. Your conversation may be shared with ElevenLabs and its AI model providers. The widget also saves an ElevenLabs browser ID on your device when opened. You can use the form without opening the assistant.</p>
+      <div class="stm-booking__actions">
+        <button class="stm-booking__secondary" type="button" data-open-agent aria-describedby="stm-ai-disclosure" aria-expanded="false">Open AI assistant</button>
+        <button class="stm-booking__secondary" type="button" data-return>Review and send form</button>
+      </div>
+      <div class="stm-booking__widget" data-widget></div>
+    </section>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.querySelector('.stm-booking');
+  const config = window.STM;
+  if (!root || !config || !config.content) return;
+
+  const form = root.querySelector('form');
+  const status = root.querySelector('[data-status]');
+  const email = String(config.content.email || 'Booking@SpankTheMonkeyRocks.com');
+  const band = String(config.content.band || 'Spank The Monkey');
+  const live = config.live === true;
+  const intro = root.querySelector('[data-play="assistantIntro"]');
+  const portrait = intro.querySelector('img');
+  portrait.src = config.content.assistantIntro.poster;
+  if (!live) intro.replaceWith(portrait);
+  const key = 'stm-booking-draft-v1';
+  const attemptKey = 'stm-booking-attempt-v1';
+  const eventFields = ['event_date', 'event_type', 'venue_city'];
+  const contactFields = ['contact_name', 'email'];
+  const submitButton = root.querySelector('[data-submit]');
+  const unconfirmedMessage = 'We could not confirm that your inquiry was sent. The band may already have it. Email the address below to check before you send it again.';
+  const fields = Array.from(form.querySelectorAll('[name]')).filter((field) => field.name !== '_gotcha');
+  const address = root.querySelector('[data-address]');
+  const at = email.indexOf('@') + 1;
+  address.replaceChildren(email.slice(0, at), document.createElement('wbr'), email.slice(at));
+  let sending = false;
+  let sent = false;
+  let unconfirmed = false;
+  let conversionRecorded = false;
+  let attemptCounter = 0;
+
+  const themeMeta = {
+    neutral: { kicker: '', code: '' },
+    'house-lights-down': { kicker: 'Lighting Desk · Booking', code: 'CUE 04 · LIVE' },
+    'monkey-see': { kicker: 'Monkey See · Flag Badge', code: '★ ★ ★  BOOK US' },
+    'tear-here': { kicker: 'Tear Here · Gig Bill', code: 'BOOK THIS BAND' },
+    'liner-notes': { kicker: 'Liner Notes · Reply card', code: 'Cat. STM-1995' },
+    barricade: { kicker: 'Backstage Credentials', code: 'PASS 05 · BUYER' },
+    'big-screen': { kicker: 'CH 04 · Booking Feed', code: 'LED MATRIX' }
+  };
+  const applyTheme = (name) => {
+    const slug = Object.hasOwn(themeMeta, name) ? name : 'neutral';
+    root.dataset.theme = slug;
+    const meta = themeMeta[slug];
+    const kicker = root.querySelector('[data-theme-kicker]');
+    const code = root.querySelector('[data-theme-code]');
+    if (kicker) kicker.textContent = meta.kicker;
+    if (code) code.textContent = meta.code;
+  };
+  applyTheme(root.dataset.theme && root.dataset.theme !== 'neutral'
+    ? root.dataset.theme
+    : (typeof config.activeTheme === 'function' ? config.activeTheme() : 'neutral'));
+  document.addEventListener('stm:theme', (event) => applyTheme(event?.detail?.theme));
+
+  const track = (name, meta) => {
+    if (typeof config.track === 'function') config.track(name, meta);
+  };
+  const noteAssistant = (stage) => {
+    if (typeof config.noteAssistant === 'function') config.noteAssistant(stage);
+  };
+  const say = (message, kind) => {
+    status.textContent = message;
+    status.dataset.kind = kind || '';
+  };
+  // Bring the outcome into view before anyone can tap send a second time.
+  const showStatus = () => {
+    status.focus({ preventScroll: true });
+    status.scrollIntoView({ block: 'start' });
+  };
+  const setStep = (name, focus = true) => {
+    root.querySelectorAll('[data-step]').forEach((panel) => { panel.hidden = panel.dataset.step !== name; });
+    root.querySelectorAll('[data-progress]').forEach((item) => {
+      if (item.dataset.progress === name) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    if (focus) {
+      focusHeading(name);
+      const host = root.closest('#drawer');
+      if (host) host.scrollTop = 0;
+    }
+  };
+  const focusHeading = (name) => {
+    const heading = root.querySelector(`[data-step="${name}"] h3`);
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  };
+  const saveDraft = () => {
+    try {
+      const draft = Object.fromEntries(fields.map((field) => [field.name, field.value]));
+      sessionStorage.setItem(key, JSON.stringify(draft));
+    } catch (_) { /* The form still works if browser storage is unavailable. */ }
+  };
+  const restoreDraft = () => {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(key) || '{}');
+      fields.forEach((field) => { if (typeof draft[field.name] === 'string') field.value = draft[field.name]; });
+    } catch (_) { /* Ignore a blocked or malformed per-tab draft. */ }
+  };
+  const firstInvalid = (names) => fields.find((field) => names.includes(field.name) && !field.checkValidity());
+  const refreshValidity = () => {
+    validateDate();
+    for (const field of fields) {
+      if (field.type === 'text' && field.required) {
+        field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
+      }
+    }
+  };
+  const validate = (names) => {
+    refreshValidity();
+    const invalid = firstInvalid(names);
+    if (!invalid) return true;
+    setStep(invalid.name === 'contact_name' || invalid.name === 'email' || invalid.name === 'phone' ? 'contact' : 'event', false);
+    invalid.reportValidity();
+    invalid.focus();
+    return false;
+  };
+  const labels = {
+    event_date: 'Event date', event_type: 'Event type', venue_city: 'Venue and city',
+    set_length: 'Desired set length', production_notes: 'Production needs',
+    contact_name: 'Contact name', email: 'Email', phone: 'Phone'
+  };
+  const listNames = (names) => names.map((name) => labels[name].toLowerCase()).join(', ');
+  const display = (name, value) => name === 'event_date' && value
+    ? new Date(value + 'T12:00').toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'})
+    : value.trim();
+  const showReview = () => {
+    const summary = root.querySelector('[data-review]');
+    summary.replaceChildren();
+    fields.forEach((field) => {
+      const row = document.createElement('div');
+      row.className = 'stm-booking__review-row';
+      const term = document.createElement('dt');
+      term.textContent = labels[field.name];
+      const value = document.createElement('dd');
+      value.textContent = display(field.name, field.value) || 'Not provided';
+      row.append(term, value);
+      summary.append(row);
+    });
+  };
+  const openStep = (name, message = '') => {
+    if (name === 'review') showReview();
+    saveDraft();
+    if (name === 'review' && unconfirmed) say(unconfirmedMessage, 'error');
+    else say(message);
+    setStep(name);
+  };
+  // The one way back from the assistant. Opens the first step that still needs an answer.
+  const returnToForm = (added = '') => {
+    if (sending || sent) {
+      showStatus();
+      return;
+    }
+    refreshValidity();
+    const step = firstInvalid(eventFields) ? 'event' : firstInvalid(contactFields) ? 'contact' : 'review';
+    openStep(step, added + (step === 'review' ? 'Check the details before sending.' : 'Fill in the rest, then review and send.'));
+  };
+  // Remember only that a send was tried, never its contents, so a reload keeps the warning.
+  const setUnconfirmed = (value) => {
+    unconfirmed = value;
+    submitButton.textContent = value ? 'Send again' : 'Send inquiry';
+    try {
+      if (value) sessionStorage.setItem(attemptKey, '1');
+      else sessionStorage.removeItem(attemptKey);
+    } catch (_) { /* The warning still works until this page closes. */ }
+  };
+  const formEndpoint = String(config.content.formspree || '');
+
+  restoreDraft();
+  root.querySelector('.stm-booking__eyebrow').textContent = band;
+  const dateField = form.elements.namedItem('event_date');
+  const validateDate = () => {
+    dateField.min = config.centralDate();
+    dateField.setCustomValidity(dateField.value && dateField.value < dateField.min ? 'Choose today or a future date.' : '');
+  };
+  document.addEventListener('stm:refresh', validateDate);
+  dateField.addEventListener('input', validateDate);
+  dateField.addEventListener('change', validateDate);
+  validateDate();
+  root.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => {
+    const target = button.dataset.next;
+    if (!validate(target === 'contact' ? eventFields : contactFields)) return;
+    track(target === 'review' ? 'booking_contact_to_review' : 'booking_event_to_contact');
+    openStep(target);
+  }));
+  root.querySelectorAll('[data-back]').forEach((button) => button.addEventListener('click', () => {
+    track(`booking_edit_${button.dataset.back}`);
+    openStep(button.dataset.back);
+  }));
+  fields.forEach((field) => field.addEventListener('input', () => {
+    field.removeAttribute('aria-invalid');
+    saveDraft();
+  }));
+  fields.forEach((field) => field.addEventListener('change', saveDraft));
+
+  const emailLink = root.querySelector('[data-email-link]');
+  if (live) {
+    emailLink.href = `mailto:${email}?subject=Booking%20Inquiry%20-%20Spank%20The%20Monkey`;
+    emailLink.hidden = false;
+    if (formEndpoint.startsWith('https://formspree.io/f/')) form.action = formEndpoint;
+    else {
+      submitButton.disabled = true;
+      say('Online submission is unavailable right now. Please use the email address below.', 'error');
+    }
+    emailLink.addEventListener('click', () => track('booking_email_click'));
+    try { unconfirmed = sessionStorage.getItem(attemptKey) === '1'; } catch (_) { /* No earlier attempt to read. */ }
+    if (unconfirmed) {
+      setUnconfirmed(true);
+      say(unconfirmedMessage, 'error');
+    }
+  } else {
+    submitButton.textContent = 'Preview only · sending is off';
+    submitButton.disabled = true;
+  }
+
+  root.querySelector('[data-copy-email]').addEventListener('click', async (event) => {
+    const result = root.querySelector('[data-copy-status]');
+    try {
+      await navigator.clipboard.writeText(email);
+      result.textContent = 'Email copied.';
+    } catch (_) {
+      const copyInput = document.createElement('textarea');
+      copyInput.value = email;
+      copyInput.setAttribute('readonly', '');
+      copyInput.style.position = 'fixed';
+      copyInput.style.opacity = '0';
+      root.append(copyInput);
+      copyInput.select();
+      const copied = document.execCommand('copy');
+      copyInput.remove();
+      result.textContent = copied ? 'Email copied.' : 'Select and copy the address above.';
+    }
+    track('booking_email_copy');
+    root.querySelector('[data-copy-email]').focus();
+  });
+
+  const agentButton = root.querySelector('[data-open-agent]');
+  const agentStatus = root.querySelector('[data-agent-status]');
+  const consent = root.querySelector('[data-draft-consent]');
+  const widgetHost = root.querySelector('[data-widget]');
+  const draftPanel = root.querySelector('[data-draft]');
+  const draftList = root.querySelector('[data-draft-list]');
+  const limits = Object.fromEntries(fields.filter((field) => field.maxLength > 0).map((field) => [field.name, field.maxLength]));
+  const eventTypes = Array.from(form.elements.namedItem('event_type').options, (option) => option.value).filter(Boolean);
+  // Held in memory until the visitor adds or discards them.
+  let suggestions = {};
+  let loader = null;
+  let loadTimer = null;
+
+  // Ephemeral in-memory harness hook for isolated branch/mode checks.
+  // Never read from URL parameters, storage, or public build config.
+  const readAssistantTest = () => {
+    const raw = window.STM_ASSISTANT_TEST;
+    if (!raw || typeof raw !== 'object') {
+      return { signedUrl: '', branchId: '', textOnly: false, includeContext: true, registerTools: true };
+    }
+    let signedUrl = '';
+    if (typeof raw.signedUrl === 'string' && raw.signedUrl) {
+      try {
+        const parsed = new URL(raw.signedUrl);
+        if (parsed.protocol === 'wss:' && /^api(?:\.[a-z0-9-]+)?\.elevenlabs\.io$/i.test(parsed.hostname) && parsed.pathname === '/v1/convai/conversation') {
+          signedUrl = parsed.href;
+        }
+      } catch (_) { /* Reject malformed or non-ElevenLabs URLs. */ }
+    }
+    const branchId = typeof raw.branchId === 'string' && /^agtbrch_[A-Za-z0-9]+$/.test(raw.branchId) ? raw.branchId : '';
+    return {
+      signedUrl,
+      branchId,
+      textOnly: raw.textOnly === true,
+      includeContext: raw.includeContext !== false,
+      registerTools: raw.registerTools !== false
+    };
+  };
+
+  const renderSuggestions = () => {
+    const previous = new Map(
+      Array.from(draftList.querySelectorAll('input[type="checkbox"]'), (box) => [
+        box.value, { checked: box.checked, replaced: box.dataset.replaced === '1' }
+      ])
+    );
+    const today = typeof config.centralDate === 'function' ? config.centralDate() : '';
+    const rows = [];
+    for (const [name, value] of Object.entries(suggestions)) {
+      if (name === 'event_date' && today && value < today) {
+        delete suggestions[name];
+        continue;
+      }
+      const field = form.elements.namedItem(name);
+      if (!field) continue;
+      const current = field.value.trim();
+      if (current === value) continue;
+      const replaced = Boolean(current);
+      const prior = previous.get(name);
+      const row = document.createElement('label');
+      row.className = 'stm-booking__check';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.value = name;
+      box.dataset.replaced = replaced ? '1' : '0';
+      // Replacing an answer takes a deliberate tap; preserve visitor choices on unrelated edits.
+      box.checked = prior && prior.replaced === replaced ? prior.checked : !replaced;
+      const text = document.createElement('span');
+      const term = document.createElement('small');
+      term.textContent = labels[name];
+      const detail = document.createElement('b');
+      detail.textContent = display(name, value);
+      text.append(term, detail);
+      if (current) {
+        const old = document.createElement('small');
+        old.textContent = 'Replaces: ' + display(name, current);
+        text.append(old);
+      }
+      row.append(box, text);
+      rows.push(row);
+    }
+    draftList.replaceChildren(...rows);
+    draftPanel.hidden = !rows.length;
+  };
+  const clearSuggestions = () => {
+    suggestions = {};
+    renderSuggestions();
+  };
+  form.addEventListener('input', renderSuggestions); // Never act on a stale comparison.
+  document.addEventListener('stm:refresh', renderSuggestions);
+  consent.addEventListener('change', () => {
+    if (consent.checked) return;
+    clearSuggestions();
+    agentStatus.textContent = '';
+  });
+
+  // The client tool. It can only show suggestions. Replies name fields and never repeat values.
+  const offerDraft = (input, widget) => {
+    if (!widget || !widget.isConnected || !root.dataset.assistant) return 'Not shown. The assistant is closed.';
+    if (!consent.checked) return 'Not shown. The visitor has not allowed form suggestions. They can tick the box above the assistant button or type the details into the form.';
+    if (sending || sent) return 'Not shown. The visitor already used the send button for this inquiry.';
+    if (typeof config.cleanBookingDraft !== 'function') return 'Not shown. Form suggestions are unavailable on this page. Use the booking form or email.';
+    const { values, rejected } = config.cleanBookingDraft(input, limits, eventTypes);
+    suggestions = { ...suggestions, ...values };
+    renderSuggestions();
+    const problems = rejected.length ? ` Not usable: ${listNames(rejected)}.` : '';
+    if (draftPanel.hidden) return 'Nothing new to show.' + problems;
+    noteAssistant('used');
+    track('booking_agent_draft_offered');
+    agentStatus.textContent = 'The assistant suggested details for your form. Nothing has been added yet.';
+    // Below 768px the chat covers the page. Minimizing keeps the conversation going.
+    if (typeof matchMedia === 'function' && matchMedia('(max-width: 767px)').matches) {
+      widget.dispatchEvent(new CustomEvent('elevenlabs-agent:expand', { detail: { action: 'collapse' } }));
+    }
+    if (!form.contains(document.activeElement)) {
+      draftPanel.scrollIntoView({ block: 'start' });
+      draftPanel.querySelector('h4')?.focus({ preventScroll: true });
+    }
+    const offered = Array.from(draftList.querySelectorAll('input'), (box) => box.value);
+    return `Shown on the page for the visitor to check: ${listNames(offered)}. Nothing was added to the form and nothing was sent.${problems} Ask the visitor to choose what to add, then review and send the form.`;
+  };
+  root.querySelector('[data-draft-add]').addEventListener('click', () => {
+    const chosen = Array.from(draftList.querySelectorAll('input:checked'), (box) => box.value);
+    if (sending || sent) return;
+    if (!chosen.length) {
+      agentStatus.textContent = 'Choose at least one detail to add, or discard the suggestions.';
+      return;
+    }
+    chosen.forEach((name) => {
+      const field = form.elements.namedItem(name);
+      field.value = suggestions[name];
+      field.removeAttribute('aria-invalid');
+    });
+    clearSuggestions();
+    noteAssistant('draft_applied');
+    track('booking_agent_draft_applied');
+    agentStatus.textContent = '';
+    returnToForm(`Added ${listNames(chosen)}. Nothing has been sent. `);
+  });
+  root.querySelector('[data-draft-discard]').addEventListener('click', () => {
+    clearSuggestions();
+    agentStatus.textContent = 'Suggestions discarded. Your form is unchanged.';
+    agentButton.focus({ preventScroll: true });
+  });
+  root.querySelector('[data-return]').addEventListener('click', () => returnToForm());
+
+  const clearLoadTimer = () => {
+    if (!loadTimer) return;
+    clearTimeout(loadTimer);
+    loadTimer = null;
+  };
+  const closeAssistant = () => {
+    clearLoadTimer();
+    widgetHost.replaceChildren(); // Removing the widget ends its session, including the microphone.
+    delete root.dataset.assistant;
+    agentButton.textContent = 'Open AI assistant';
+    agentButton.setAttribute('aria-expanded', 'false');
+    if (agentStatus.textContent === 'Loading AI assistant…') agentStatus.textContent = '';
+  };
+  const failAssistant = () => {
+    clearLoadTimer();
+    if (loader) {
+      loader.remove();
+      loader = null;
+    }
+    if (!root.dataset.assistant) return;
+    closeAssistant();
+    agentStatus.textContent = 'The assistant did not load. The form still works. You can try again or use the link below.';
+    const fallback = document.createElement('a');
+    fallback.href = 'https://elevenlabs.io/app/talk-to?agent_id=' + encodeURIComponent(config.content.agentId);
+    fallback.target = '_blank';
+    fallback.rel = 'noopener noreferrer';
+    fallback.textContent = 'Open the AI assistant in a new tab';
+    widgetHost.append(fallback);
+  };
+  const openAssistant = () => {
+    const test = readAssistantTest();
+    const widget = document.createElement('elevenlabs-convai');
+    // In @elevenlabs/convai-widget-core 0.33.1, agent-id overrides signed-url.
+    // Set signed-url alone when an isolated test harness supplies one.
+    if (test.signedUrl) widget.setAttribute('signed-url', test.signedUrl);
+    else widget.setAttribute('agent-id', String(config.content.agentId));
+    widget.setAttribute('variant', 'full');
+    if (test.textOnly) widget.setAttribute('override-text-only', 'true');
+    if (test.includeContext && typeof config.assistantContext === 'function') {
+      try {
+        const context = config.assistantContext();
+        if (context && typeof context === 'object' && Object.keys(context).length) {
+          widget.setAttribute('dynamic-variables', JSON.stringify(context));
+        }
+      } catch (_) { /* Continue gracefully without dynamic variables. */ }
+    }
+    let sessionTracked = false;
+    widget.addEventListener('elevenlabs-convai:call', (event) => {
+      const callConfig = event?.detail?.config;
+      if (!callConfig || typeof callConfig !== 'object') return;
+      if (!sessionTracked) {
+        sessionTracked = true;
+        // The widget fires this before connection, including on failed starts.
+        noteAssistant('requested');
+        track('booking_agent_session_requested');
+      }
+      if (test.registerTools) {
+        callConfig.clientTools = { ...(callConfig.clientTools || {}), offer_booking_draft: (input) => offerDraft(input, widget) };
+      }
+      if (test.branchId) callConfig.branchId = test.branchId;
+      if (test.textOnly) {
+        callConfig.textOnly = true;
+        callConfig.overrides = {
+          ...(callConfig.overrides || {}),
+          conversation: { ...(callConfig.overrides?.conversation || {}), textOnly: true }
+        };
+      }
+      if (!test.includeContext) delete callConfig.dynamicVariables;
+    });
+    widgetHost.replaceChildren(widget);
+    // The pinned widget sizes its full-screen sheet to the visual viewport,
+    // including the iOS status bar. Keep the collapse button below the notch.
+    customElements.whenDefined('elevenlabs-convai').then(() => {
+      if (!widget.isConnected || !widget.shadowRoot) return;
+      const style = document.createElement('style');
+      style.textContent = '[data-variant="fullscreen"].sheet{padding-top:env(safe-area-inset-top,0px);padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}';
+      widget.shadowRoot.append(style);
+    });
+    root.dataset.assistant = 'open';
+    // Reserve space below the form before the fixed chat launcher appears.
+    const drawer = root.closest('#drawer');
+    if (drawer) drawer.scrollTop = drawer.scrollHeight;
+    agentButton.textContent = 'Close AI assistant';
+    agentButton.setAttribute('aria-expanded', 'true');
+    noteAssistant('opened');
+    track('booking_agent_opt_in');
+    if (customElements.get('elevenlabs-convai')) {
+      agentStatus.textContent = '';
+      return;
+    }
+    agentStatus.textContent = 'Loading AI assistant…';
+    clearLoadTimer();
+    loadTimer = setTimeout(() => {
+      if (root.dataset.assistant && !customElements.get('elevenlabs-convai')) failAssistant();
+    }, 12000);
+    customElements.whenDefined('elevenlabs-convai').then(() => {
+      clearLoadTimer();
+      if (agentStatus.textContent === 'Loading AI assistant…') agentStatus.textContent = '';
+    });
+    if (loader) return;
+    loader = document.createElement('script');
+    loader.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.33.1/dist/index.js';
+    loader.async = true;
+    loader.type = 'text/javascript';
+    loader.addEventListener('error', failAssistant);
+    loader.addEventListener('load', () => {
+      setTimeout(() => {
+        if (!customElements.get('elevenlabs-convai')) failAssistant();
+      }, 0);
+    });
+    document.head.append(loader);
+  };
+  const canHostAssistant = typeof customElements !== 'undefined' && typeof customElements.define === 'function' && typeof window.WebSocket === 'function';
+  if (live && config.content.agentId && canHostAssistant) {
+    agentButton.addEventListener('click', () => {
+      if (root.dataset.assistant) closeAssistant();
+      else openAssistant();
+    });
+    // Never leave a voice session running behind another view.
+    const view = root.closest('#booking');
+    window.addEventListener('pagehide', closeAssistant);
+    if (view) new MutationObserver(() => { if (view.hidden) closeAssistant(); }).observe(view, { attributeFilter: ['hidden'] });
+  } else {
+    agentButton.disabled = true;
+    consent.disabled = true;
+    if (!live) agentStatus.textContent = 'The assistant is off in this preview.';
+    else if (!canHostAssistant) agentStatus.textContent = 'This browser cannot run the AI assistant. Use the booking form or email above.';
+    else agentStatus.textContent = 'The assistant is unavailable right now.';
+  }
+
+  // Only a recognized Formspree acceptance counts as sent. A refusal is safe to retry.
+  // Anything else might have arrived, so the visitor is warned before sending again.
+  const deliver = async () => {
+    const data = new FormData(form);
+    if (typeof config.inquiryAttribution === 'function') {
+      const safeAttr = config.inquiryAttribution();
+      if (safeAttr && typeof safeAttr === 'object') {
+        for (const [k, v] of Object.entries(safeAttr)) {
+          if (typeof v === 'string' && v && !data.has(k)) data.append(k, v);
+        }
+      }
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(formEndpoint, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
+      });
+      const body = await response.json().catch(() => null);
+      // Formspree silently ignores an inquiry when the hidden trap field is filled.
+      const accepted = response.ok && (body?.ok === true || typeof body?.next === 'string') && !data.get('_gotcha');
+      if (accepted) return { state: 'accepted' };
+      if (response.status >= 400 && response.status < 500 && response.status !== 408) {
+        const errors = Array.isArray(body?.errors) ? body.errors : [];
+        return { state: 'rejected', names: [...new Set(errors.map((item) => item?.field))].filter((name) => Object.hasOwn(labels, name)) };
+      }
+    } catch (_) { /* No answer arrived. */ } finally {
+      clearTimeout(timer);
+    }
+    return { state: 'unconfirmed' };
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending || sent) return;
+    // Return on the event and contact steps only advances to the next step.
+    if (form.querySelector('[data-step="review"]').hidden) {
+      form.querySelector('[data-step]:not([hidden]) [data-next]')?.click();
+      return;
+    }
+    if (!live) return;
+    if (!validate([...eventFields, ...contactFields])) return;
+    if (!formEndpoint.startsWith('https://formspree.io/f/')) {
+      say('Online submission is unavailable right now. Please use the email address below.', 'error');
+      return;
+    }
+    if (navigator.onLine === false) {
+      say('You appear to be offline. Nothing was sent and your details are still here. Try again when you have a connection.', 'error');
+      showStatus();
+      return;
+    }
+    const backButtons = root.querySelectorAll('[data-back]');
+    const earlier = unconfirmed;
+    const attemptId = 'sub_' + (++attemptCounter);
+    sending = true;
+    submitButton.disabled = true;
+    backButtons.forEach((edit) => { edit.disabled = true; });
+    setUnconfirmed(true);
+    submitButton.textContent = 'Sending…';
+    say('Sending your inquiry…', '');
+    track('booking_submit_attempt');
+    const result = await deliver();
+    sending = false;
+    backButtons.forEach((edit) => { edit.disabled = false; });
+    if (result.state === 'accepted') {
+      sent = true;
+      setUnconfirmed(false);
+      try { sessionStorage.removeItem(key); } catch (_) { /* A blocked store does not affect the confirmed response. */ }
+      submitButton.textContent = 'Inquiry sent';
+      form.reset();
+      clearSuggestions();
+      agentStatus.textContent = '';
+      form.querySelectorAll('[data-step]').forEach((panel) => { panel.hidden = true; });
+      root.querySelectorAll('[data-progress]').forEach((item) => item.removeAttribute('aria-current'));
+      say(`Thanks. Your inquiry was sent to ${band}. The date is not booked until the band confirms it with you.`, 'success');
+      if (!conversionRecorded) {
+        conversionRecorded = true;
+        track('booking_submit_success', { conversionId: attemptId });
+      }
+      consent.checked = false;
+      consent.closest('label').hidden = true;
+      root.querySelector('[data-return]').hidden = true;
+      showStatus();
+      return;
+    }
+    submitButton.disabled = false;
+    track('booking_submit_failure');
+    if (result.state === 'unconfirmed') {
+      setUnconfirmed(true);
+      say(unconfirmedMessage, 'error');
+      showStatus();
+      return;
+    }
+    setUnconfirmed(earlier); // This try was refused, but an earlier one may still have arrived.
+    if (!result.names.length) {
+      say('Your inquiry was not sent. Your details are still here. Try again, or email the address below.', 'error');
+      showStatus();
+      return;
+    }
+    const field = form.elements.namedItem(result.names[0]);
+    setStep(field.closest('[data-step]').dataset.step, false);
+    result.names.forEach((name) => form.elements.namedItem(name).setAttribute('aria-invalid', 'true'));
+    say(`Your inquiry was not sent. Please check: ${listNames(result.names)}. Then review and send again.`, 'error');
+    showStatus();
+    const details = field.closest('details');
+    if (details) details.open = true;
+    field.focus({ preventScroll: !details });
+  });
+})();
+</script>

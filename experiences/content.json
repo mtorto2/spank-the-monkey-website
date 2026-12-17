@@ -1,0 +1,142 @@
+{
+  "band": "Spank The Monkey",
+  "genre": "90s & 2000s rock",
+  "email": "Booking@SpankTheMonkeyRocks.com",
+  "formspree": "https://formspree.io/f/myeyyvae",
+  "agentId": "agent_9401ktscyd0efq1r6k7ds27xcxq3",
+  "albums": [
+    {
+      "title": "Spank The Monkey",
+      "year": 1996,
+      "art": "prototypes/rethink/assets/albums/spank-the-monkey-1996.webp",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=ST5MF8qrT-4&list=OLAK5uy_lT6H8XCiHU5G0ioP9393pWnAH-Ivp0eb4"
+        },
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/album/6oRYSzCLhXWNqmlyfQpt9I?si=N4_PfhGyTaCHqhMTyPIIig"
+        },
+        {
+          "label": "Apple Music",
+          "url": "https://music.apple.com/us/album/spank-the-monkey/489771284"
+        }
+      ]
+    },
+    {
+      "title": "White Trash Lullabies",
+      "year": 1999,
+      "art": "prototypes/rethink/assets/albums/white-trash-lullabies-1999.webp",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=hCH1TjU-KYA&list=OLAK5uy_mgzMQCv46AlJ-WmEZ3nQ4C4Jef3yMwY94"
+        },
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/album/1IwvTInyRSVwXVHkSrHzhT?si=-GMr4JQvRkGVG7tdwn1ncA"
+        },
+        {
+          "label": "Apple Music",
+          "url": "https://music.apple.com/us/album/white-trash-lullabies/4011732"
+        }
+      ]
+    },
+    {
+      "title": "3",
+      "year": 2001,
+      "art": "prototypes/rethink/assets/albums/3-2001.webp",
+      "links": [
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/watch?v=JUj4JtGbZVc&list=OLAK5uy_lXpKgSodIKyWDW3Y6TSkMnNIYvA4K4j8w"
+        },
+        {
+          "label": "Spotify",
+          "url": "https://open.spotify.com/album/7oNpcvnyXUqIPKFwXEpyqr?si=xvBDiCMTTJevFmPLbjK0Zg"
+        },
+        {
+          "label": "Apple Music",
+          "url": "https://music.apple.com/us/album/3/479463039"
+        }
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "src": "prototypes/rethink/assets/current/heath-bw-mobile.webp",
+      "caption": "Vocals · Fat Cat Saloon",
+      "alt": "The singer looking up between songs, in black and white"
+    },
+    {
+      "src": "prototypes/rethink/assets/current/joel-guitar-mobile.webp",
+      "caption": "Joel Cooper · guitar",
+      "alt": "On stage under purple lights"
+    },
+    {
+      "src": "prototypes/rethink/assets/current/matt-neon-mobile.webp",
+      "caption": "Bass · Fat Cat Saloon",
+      "alt": "Playing under neon lights"
+    },
+    {
+      "src": "prototypes/rethink/assets/current/joe-stick-up-mobile.webp",
+      "caption": "Drums · Fat Cat Saloon",
+      "alt": "A raised drumstick above the kit"
+    },
+    {
+      "src": "prototypes/rethink/assets/current/heath-leans-in-mobile.webp",
+      "caption": "Vocals · live",
+      "alt": "Leaning into the microphone under blue stage lights"
+    }
+  ],
+  "assistantIntro": {
+    "src": "assets/booking-agent-intro.mp4?v=504185795d6b",
+    "poster": "src/assets/booking-agent-poster.jpg"
+  },
+  "video": {
+    "src": "assets/video/spank-promo-2023.mp4?v=6d8e4dd31152",
+    "poster": "src/assets/video/spank-promo-2023-poster.jpg",
+    "caption": "2023 promo · archive lineup"
+  },
+  "social": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=100063495493449"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/spankthemonkeyban/"
+    },
+    {
+      "label": "Spotify",
+      "url": "https://open.spotify.com/artist/5QQmPLrpzqJfXLnXwNua5G?si=ZMMGFkNcTFKZBqnOJ0IpNQ"
+    }
+  ],
+  "campaigns": {
+    "utm_source": [
+      "facebook",
+      "instagram",
+      "newsletter",
+      "flyer"
+    ],
+    "utm_medium": [
+      "social",
+      "qr",
+      "email",
+      "paid_social"
+    ],
+    "utm_campaign": [
+      "heath",
+      "shows",
+      "booking",
+      "promo",
+      "house-lights-down",
+      "monkey-see",
+      "tear-here",
+      "liner-notes",
+      "barricade",
+      "big-screen"
+    ]
+  }
+}
