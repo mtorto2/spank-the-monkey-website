@@ -405,6 +405,7 @@ figcaption{padding:8px 0 0;font-size:15px;line-height:1.35;color:var(--dim)}
 
 <script>
 (() => {
+  document.addEventListener('DOMContentLoaded', () => parent.postMessage({ stm: 'ready' }, '*'), { once: true });
   let asked = null;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-panel]');

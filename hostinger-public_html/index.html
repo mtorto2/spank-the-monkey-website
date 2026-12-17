@@ -8,16 +8,22 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Spank The Monkey | 90s &amp; 2000s rock</title>
-<meta name="description" content="Find the next Spank The Monkey show, explore six sides of the band or book 90s &amp; 2000s rock for your event.">
+<title>Spank The Monkey</title>
+<meta name="description" content="Spank The Monkey plays 90s &amp; 2000s rock across Louisiana and the Gulf South. Find upcoming shows, hear original music or book the band for your event.">
 <link rel="canonical" href="https://spankthemonkeyrocks.com/">
 <link rel="icon" href="/assets/logo-patriot.png"><link rel="apple-touch-icon" href="/assets/logo-patriot.png">
 <meta name="twitter:card" content="summary">
-<meta property="og:title" content="Spank The Monkey | 90s &amp; 2000s rock">
-<meta property="og:description" content="Pick your experience, find the next show or book the band.">
+<meta property="og:title" content="Spank The Monkey">
+<meta property="og:site_name" content="Spank The Monkey">
+<meta property="og:description" content="90s &amp; 2000s rock from Louisiana. Find upcoming shows, hear original music or book the band.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spankthemonkeyrocks.com/">
 <meta property="og:image" content="https://spankthemonkeyrocks.com/assets/logo-patriot.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Spank The Monkey logo featuring a monkey in American flag sunglasses">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Spank The Monkey","url":"https://spankthemonkeyrocks.com/","publisher":{"@id":"https://spankthemonkeyrocks.com/#band"}},{"@type":"MusicGroup","@id":"https://spankthemonkeyrocks.com/#band","name":"Spank The Monkey","url":"https://spankthemonkeyrocks.com/","genre":"90s & 2000s rock","foundingDate":"1995","logo":"https://spankthemonkeyrocks.com/assets/logo-patriot.png","sameAs":["https://www.facebook.com/profile.php?id=100063495493449","https://www.instagram.com/spankthemonkeyban/","https://open.spotify.com/artist/5QQmPLrpzqJfXLnXwNua5G?si=ZMMGFkNcTFKZBqnOJ0IpNQ"]}]}</script>
 <style>
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#000;color:#fff;font:16px/1.4 system-ui,sans-serif}
@@ -38,6 +44,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #home,#drawer{overflow:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
 #home{padding-top:env(safe-area-inset-top,0px)}
 #room{display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+#roomStage{display:flex;position:relative;flex:1;min-height:0;background:#090909}
+#roomWait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:12px;text-align:center;color:#faf7ef}
+#roomRetry{background:var(--stm-orange,#ffca54);color:var(--stm-btn-ink,#101010);font-weight:750;min-height:48px;padding:0 24px;border:0;border-radius:var(--stm-btn-radius,6px)}
+#roomWait:not([hidden]) + iframe{visibility:hidden}
 #room iframe{border:0;background:#090909;width:100%;flex:1;min-height:0}
 #drawer{background:#090909}
 #app[data-theme] #drawer{background:var(--stm-bg)}
@@ -581,6 +591,12 @@ button{font:inherit;color:inherit;cursor:pointer}
     <button data-panel="menu">More</button>
     <button class="book" data-panel="booking">Book us</button>
   </nav>
+  <div id="roomStage">
+    <div id="roomWait" hidden>
+      <span id="roomStatus" role="status"></span>
+      <button id="roomRetry" hidden>Try again</button>
+    </div>
+  </div>
 </section>
 <main id="drawer" hidden>
   <header class="topbar" id="panelBar">
@@ -2741,6 +2757,34 @@ button{font:inherit;color:inherit;cursor:pointer}
     };
     for (const node of home.querySelectorAll('[data-fact]')) node.textContent = values[node.dataset.fact];
   }
+  const wait = get('roomWait'), retry = get('roomRetry'), status = get('roomStatus');
+  let waitTimer;
+  function clearRoom() {
+    clearTimeout(waitTimer);
+    frame?.remove();
+    frame = null;
+    wait.hidden = true;
+  }
+  function openRoom(entry) {
+    wait.hidden = false;
+    retry.hidden = true;
+    status.textContent = 'Loading ' + entry.title + '…';
+    frame = document.createElement('iframe');
+    frame.title = entry.title;
+    frame.setAttribute('sandbox','allow-scripts');
+    // Avoid cached rooms that predate the ready message.
+    if (entry.src) frame.src = entry.src + (location.protocol.startsWith('http') ? '?ready=1' : '');
+    else frame.srcdoc = entry.html;
+    get('roomStage').append(frame);
+    waitTimer = setTimeout(() => {
+      status.textContent = entry.title + ' is taking longer than usual. Check your connection or try again.';
+      retry.hidden = false;
+    }, 4000);
+  }
+  retry.addEventListener('click', () => {
+    clearRoom();
+    openRoom(lookup(STM.room));
+  });
   function display(slug, panel) {
     const entry = lookup(slug);
     const changed = STM.room !== slug;
@@ -2764,19 +2808,9 @@ button{font:inherit;color:inherit;cursor:pointer}
     home.hidden = !!(entry || panel);
     drawer.hidden = !panel;
     room.hidden = !entry || !!panel;
-    if (changed) {
-      frame?.remove();
-      frame = null;
-    }
+    if (changed) clearRoom();
     if (entry) get('roomTitle').textContent = entry.title;
-    if (entry && !panel && !frame) {
-      frame = document.createElement('iframe');
-      frame.title = entry.title;
-      frame.setAttribute('sandbox','allow-scripts');
-      if (entry.src) frame.src = entry.src;
-      else frame.srcdoc = entry.html;
-      room.append(frame);
-    }
+    if (entry && !panel && !frame) openRoom(entry);
     get('booking').hidden = panel !== 'booking';
     get('menu').hidden = panel !== 'menu';
     for (const block of drawer.querySelectorAll('[data-library]')) block.hidden = block.dataset.library !== panel;
@@ -2795,7 +2829,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     }
     if (panel === 'shows') document.dispatchEvent(new Event('stm:refresh'));
     if (entry) previousRoom = rooms.indexOf(entry)+1;
-    document.title = [titles[panel] || entry?.title || STM.content.genre, STM.content.band].join(' | ');
+    document.title = [titles[panel] || entry?.title, STM.content.band].filter(Boolean).join(' | ');
     if (panel) STM.track(panel + '_view');
     else if (entry && changed) STM.track('experience_view');
     else if (!entry) STM.track('landing_view');
@@ -2834,7 +2868,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   });
   window.addEventListener('message', event => {
     const data = event.data;
-    if (frame && event.source === frame.contentWindow && !STM.panel && data?.stm === 'panel' && isPanel(data.panel)) {
+    if (!frame || event.source !== frame.contentWindow) return;
+    // Browsers fire iframe load even on network failure. Wait for the room itself.
+    if (data?.stm === 'ready') {
+      clearTimeout(waitTimer);
+      wait.hidden = true;
+    } else if (!STM.panel && data?.stm === 'panel' && isPanel(data.panel)) {
       go(STM.room, data.panel);
     }
   });

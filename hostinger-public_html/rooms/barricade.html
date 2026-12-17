@@ -218,6 +218,7 @@ cite{font-style:normal;white-space:nowrap}
 
 <script>
 (() => {
+  document.addEventListener('DOMContentLoaded', () => parent.postMessage({ stm: 'ready' }, '*'), { once: true });
   let asked = null;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-panel]');
