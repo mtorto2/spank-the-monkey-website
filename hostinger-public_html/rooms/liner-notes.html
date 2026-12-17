@@ -277,6 +277,9 @@ figcaption{padding:8px 0 0;font-size:15px;line-height:1.35;color:var(--dim)}
   h1 span{display:inline}
   .next .where{font-size:17px}
 }
+@container (max-height:190px){.genre .since{display:none}}
+@container (max-height:125px){.genre{display:none}}
+@container (max-width:600px) and (max-height:230px){.genre .since{display:none}.row{font-size:17px}.next{margin-top:5px;padding:6px 0 0}.next .n{width:16px}.next .where{padding-left:16px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.sleeve>*,.tab{transition:none}}
 
 /* photo finish */
@@ -304,7 +307,7 @@ figcaption{padding:8px 0 0;font-size:15px;line-height:1.35;color:var(--dim)}
         </div>
         <div class="copy">
           <h1><span>Spank </span><span>The </span><span>Monkey</span></h1>
-          <p class="genre">90s &amp; 2000s rock. Louisiana and the Gulf South, since 1995.</p>
+          <p class="genre">90s &amp; 2000s rock.<span class="since"> Louisiana and the Gulf South, since 1995.</span></p>
           <button type="button" class="row next" data-shows>
             <span class="lead"><span class="n" aria-hidden="true">1</span><span class="ttl">Next show</span><i class="dots"></i><span data-next-date></span></span>
             <span class="where" data-next-place></span>
